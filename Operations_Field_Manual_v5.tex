@@ -1,0 +1,1622 @@
+\documentclass[11pt,oneside]{book}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage{lmodern}
+\usepackage{graphicx,xcolor,booktabs,array,longtable,multicol,enumitem,hyperref,tikz,fancyhdr,adjustbox}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+\hypersetup{colorlinks=true,linkcolor=blue!55!black,urlcolor=blue!55!black}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\setlength{\headheight}{14pt}\sloppy
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{World of Warships: Operations Field Manual}\fancyhead[R]{Edition 5.0}\fancyfoot[C]{\thepage}
+\title{\Huge World of Warships\\[4pt] \Huge Operations Field Manual\\[12pt]\Large PC Operations -- objectives, spawn logic, route decisions and field doctrine}
+\author{Unofficial independent player reference}
+\date{26 November 2026}
+\begin{document}\frontmatter\maketitle\tableofcontents\chapter*{Scope, version and source discipline}
+This manual is a tactical reference for the PC version of World of Warships. Editorial review date: 26 November 2026. The exact live-client patch number was not independently confirmed for this edition. The scope is the 14 Operations represented in the source set: the eight established scenarios, the three Operations returned in Update 15.2, and the three low-tier Operations introduced in Update 15.8. Temporary event modes are not silently mixed into the standard rotation.
+
+A crucial distinction: exact ship lineups, wave triggers and spawn points can depend on the highest ship tier, team composition, random secondary tasks and scenario variation. Where a source gives exact coordinates or variants, they are identified as such. Where the public documentation does not establish an exact spawn, this guide describes the operational sector and warns against treating a schematic as an exact coordinate map.
+
+Map policy: this edition does not use Random Battle maps as Operations backgrounds. Generic placeholder maps have been removed. Where no verified Operation minimap or coordinate-level source is available, route logic is presented as text or a branch table rather than as a false terrain overlay.
+
+Creator footage and transcripts: the tactical notes identify video IDs from the transcript archive supplied for this project and link directly to those videos. The archive is treated as the user's MSgtRazor source collection, but channel ownership and upload metadata were not independently re-verified. Transcript-derived observations are attributed to the supplied archive, not presented as universal game rules.
+\mainmatter
+\chapter{How Operations work in the current game}
+\section{Matchmaking, tiers and team composition}
+Operations are seven-player PvE scenarios in the established high-tier pool, while the three newer low-tier Operations use five-player teams in their lower-tier brackets. The current standard roster spans Tier II through superships, but not every Operation accepts every tier. The low-tier scenarios are sequentially tier-gated: Trial by Fire begins at Tier II, Swarm of Steel at Tier III, and Beehive at Tier IV. The established Operations generally begin at Tier VI; Narai and Killer Whale have their own tier restrictions and are not available to Tier IX+ queues.
+
+The highest tier in the team determines the enemy bracket. A single high-tier ship can therefore raise the difficulty of the entire operation. Tier VIII+ Operations can include randomized secondary tasks: the three narrative tasks remain tied to the scenario, while two further tasks are selected from a pool. Do not enter a battle with a fixed route in mind before reading the actual mission screen.
+
+\section{Read the briefing before moving}
+\begin{itemize}
+\item Read the main objective and all secondary objectives before the countdown ends. The same operation can demand a very different opening depending on a Key Area, mine-laying cruiser, surveillance station or special destroyer task.
+\item Identify the time-sensitive tasks: transports escaping, a named ship fleeing, a capture circle, aircraft approaching, or a reinforcement group about to cross a perimeter.
+\item Assign jobs in chat when possible: one fast ship for a remote objective, one durable ship to protect the convoy, and the rest to remove the main threat.
+\item Use the TAB mission screen to verify objective progress. Do not assume that sinking every red ship is the same as winning.
+\end{itemize}
+\section{Class and specialization vocabulary}
+\begin{center}\small\begin{tabular}{|p{0.31\textwidth}|p{0.31\textwidth}|p{0.31\textwidth}|}\hline
+Role & Primary contribution & Typical failure mode\\\hline
+Torpedo destroyer & Early spotting, flanking, high-value torpedo strikes, rapid objective response & Charging into overlapping bot guns or spending too long hunting a low-value target\\\hline
+Gunboat destroyer & Rapid removal of enemy DDs, fires, kiting, finishing damaged ships & Sitting in smoke without vision or farming battleships while a task expires\\\hline
+Hybrid / utility DD & Adapt between spotting, smoke support, torpedoes and gun damage & Trying to do every job simultaneously; consumables used without a plan\\\hline
+Light cruiser & DPM, anti-DD fire, area denial, AA and utility & Overexposure to battleship focus or using island cover that blocks the objective\\\hline
+Heavy cruiser & Burst damage, AP punishment, radar/hydro where fitted, durability & Being too far behind the team to influence time-critical spawns\\\hline
+Battleship / brawler & Tank predictable bot focus, delete priority targets, punish broadsides & Slow response to remote objectives; pushing before support is in position\\\hline
+Carrier & Rapid response, scouting, finishing distant targets, attack squadron pressure & Chasing damage while a transport, fort or key ship is under threat\\\hline
+Submarine & Stealthy scouting, torpedo pressure, fast response to isolated objectives & Operating underwater/away from team when surface firepower is needed\\\hline\end{tabular}\end{center}
+\section{General bot behaviour and target priority}
+Bots often follow scripted routes and can expose broadside predictably, but they still punish ships that enter several firing arcs at once. The correct response is not to rush blindly: approach the next spawn lane with guns loaded, angle before the wave appears, and focus the ships that threaten the objective. A destroyer that removes an enemy destroyer threatening a convoy may contribute more than one that deals several thousand extra damage to a battleship.
+
+\begin{itemize}
+\item Priority 1: immediate objective killers (torpedo destroyers near transports, fast attackers near a repair base, ships crossing a defence perimeter).
+\item Priority 2: enemy destroyers and cruisers with torpedoes or strong DPM that can rapidly damage allied AI ships.
+\item Priority 3: battleships that are about to gain a firing angle on the objective or on the team.
+\item Priority 4: isolated, slow battleships that can be farmed safely after the immediate threat is controlled.
+\end{itemize}
+\chapter{Defense of Naval Station Newport}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Survive until the allied attack squadron arrives and preserve at least one essential installation or support ship.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Read the opening wave sector, then infer the next sector from the observed progression. If the perimeter holds, prepare for the Romeo pursuer; if it is breached, switch to the Gunkan defence branch.\\\hline
+First priority & Enemy destroyers and fast attackers approaching the installation; then any ship about to cross the perimeter.\\\hline
+Execution & Identify W1 $\rightarrow$ position for the indicated W2/W3 progression $\rightarrow$ keep the perimeter covered $\rightarrow$ check whether the Romeo or Gunkan branch has triggered $\rightarrow$ regroup for the final attack.\\\hline
+Avoid & Do not treat one compass direction as fixed, and do not leave the perimeter to farm a distant battleship.\\\hline
+Roster status & Full preliminary and main-attack roster by bracket is tabulated below; Romeo-pursuer tier split is explicitly flagged as inconsistent.\\\hline
+Evidence / patch & Detailed wave/branch table in this chapter; transcript adds relational progression and bonus-wave ordering. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Keep all coastal installations and support ships alive.
+\item Prevent enemy ships from entering the main defence perimeter before the main attack.
+\item If the perimeter is held, protect allied cruiser Romeo; if it is breached, destroy the battleship Gunkan.
+\item Keep at least three player ships alive until reinforcements arrive.
+\item Destroy all preliminary enemy ships before the main attack begins.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The team begins inside the south-eastern base perimeter. The first preliminary wave can appear at any one of three surveillance stations; later waves are constrained to stations adjacent to the previous spawn.
+\item If the first wave appears in the centre, the third wave also appears in the centre; the second can be on either side.
+\item If an enemy enters the perimeter or preliminary ships remain after the ten-minute window, the main attack starts early and the Gunkan branch replaces the Romeo branch.
+\item Tier brackets change the enemy line-up substantially; the threat pattern remains three preliminary approach sectors followed by west, centre and north main-attack lanes.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Opening: read the first spawn}
+Do not split evenly before identifying the first attack. Move to a position from which you can support the first wave and still rotate to an adjacent surveillance station. The perimeter task is more valuable than early damage.
+
+\subsection{Preliminary defence}
+Destroy the first wave quickly, then rotate toward the only adjacent sectors where the next waves can appear. A fast DD or carrier can help reach a distant wave, but the surface group must keep the central approach covered.
+
+\subsection{Romeo or Gunkan branch}
+If the preliminary defence succeeds, Romeo appears from the south or east side associated with later waves and is pursued by heavy cruisers. Escort her and intercept the pursuers. If the perimeter fails, prepare for the Gunkan battleship in the centre and the larger assault groups.
+
+\subsection{Final attack}
+The main force attacks from west, centre and north. The centre is often the decisive lane because the named battleship and destroyer pressure converge there. Focus the enemy ships that can reach the installations, not simply the nearest target.
+
+\section{Operational sequence and variant notes: spawn table and decision tree}
+\textbf{Reconciling the two spawn descriptions.} The station-adjacency rule in the roster table and the directional-progression cue in the creator footage should be read together, not as competing fixed compass maps. First use adjacency to identify the legal next station; then use the observed W1-to-W2 direction as a practical cue for where the sequence is progressing. The special central-W1/central-W3 condition remains an explicit constraint. The bonus wave is a separate objective spawn and should not be silently counted as preliminary wave 2 or 3. This is an operational synthesis of the two descriptions, not a newly verified spawn trigger.
+
+\textbf{Spawn rule.} The player group starts inside the south-eastern defence perimeter. The preliminary waves use three surveillance-station sectors. Wave 1 may use any station; waves 2 and 3 must use a station adjacent to the preceding wave. If wave 1 is central, wave 3 is also central. The preliminary phase ends at the earlier of the 10:00 deadline or a perimeter breach.
+
+\begin{center}\small
+\begin{longtable}{|p{0.12\textwidth}|p{0.24\textwidth}|p{0.56\textwidth}|}\hline
+\textbf{Phase} & \textbf{Spawn / trigger} & \textbf{Enemy roster by current bracket}\\\hline
+Preliminary 1 & Any one of the three surveillance stations & VI--VII: Kuma, Yahagi, Furutaka, Aoba. VIII--IX: Aoba, Omono, Myōkō, Mogami. IX+: Suzuya, Ibuki, Mogami, Zao.\\\hline
+Preliminary 2 & One station adjacent to wave 1 & VI--VII: Fubuki, Leberecht Maass, Aoba, Bayern, Kongō. VIII--IX: Akizuki, Felix Schultz, Atago, Bismarck, Nagato. IX+: Harugumo, Elbing, Yodo, Friedrich der Grosse, Musashi.\\\hline
+Preliminary 3 & One station adjacent to wave 2; if wave 1 was central, this is central & VI--VII: Z-23, Shiratsuyu, Kagerō, Aoba, Yorck, Myōkō. VIII--IX: Z-52, Kitakaze, Shimakaze, Shimanto, Roon, Azuma. IX+: Z-52, Hayate, Yamagiri, Hindenburg, Yoshino, Zao.\\\hline
+Romeo branch & All preliminary attackers destroyed before the 10:00 deadline and before breach & Romeo (Des Moines-class) enters from the south or east side associated with the later preliminary waves. Pursuers: Myōkō and Admiral Hipper for VI--VIII; Venezia and Clausewitz for IX+.\\\hline
+Main attack, perimeter held & Main phase after successful preliminary defence & VI--VII: West Ibuki/Gneisenau; Centre Z-23/Kitakaze/Musashi (Kousotsu); North Roon/Nagato. VIII--IX: West Zao/Pommern; Centre Georg Hoffmann/Yamagiri/Schlieffen (Kousotsu); North Hindenburg/Iwami. IX+: West Yoshino/Preussen; Centre Elbing/Yamagiri/Hannover (Kousotsu); North Clausewitz/Bungo.\\\hline
+Main attack, perimeter breached & Any preliminary ship enters the perimeter or remains at the deadline & VI--VII: West Ibuki/Admiral Hipper/Gneisenau; Centre Z-23/Kitakaze/Yamato (Gunkan); North Roon/Myōkō/Nagato. VIII--IX: West Zao/Blücher/Pommern; Centre Georg Hoffmann/Yamagiri/Yamato (Gunkan); North Hindenburg/Suzuya/Iwami. IX+: West Yoshino/Clausewitz/Preussen; Centre Elbing/Yamagiri/Hannover (Gunkan); North Clausewitz/Yodo/Bungo.\\\hline
+\end{longtable}
+\end{center}
+
+\textbf{Bracket discrepancy requiring confirmation.} The main wave table is grouped as VI--VII, VIII--IX and IX+. The Romeo-pursuer row, however, is reported as VI--VIII and IX+. This inconsistency is preserved rather than silently harmonized; verify the pursuer lineup in the live briefing.
+
+\subsection{Practical defence sequence}
+\begin{enumerate}
+\item At the countdown, identify which surveillance station is nearest the likely first contact and pre-angle toward it. Do not split into three equal groups: the next two waves are constrained by adjacency.
+\item On wave 1, focus the enemy destroyer or torpedo-capable ship first, then the cruiser that can reach the perimeter fastest. Keep at least one heavy ship close enough to absorb bot aggro.
+\item After the first kill, rotate toward the adjacent station, not toward the centre by habit. If the first wave appeared centrally, preserve a central firing lane for wave 3.
+\item If the perimeter is about to be breached, stop farming low-value targets and kill the ship nearest the green boundary. A single breach changes the final roster and removes the easier Romeo branch.
+\item On a successful preliminary defence, hold a ship near the south/east edge to intercept the Romeo pursuers. Do not send the entire team after Romeo; the main attack still arrives on schedule.
+\item During the main attack, kill the destroyers and cruisers before committing to the named battleship. The named ship is a high-HP anchor, not the most urgent threat to the installations.
+\end{enumerate}
+
+\subsection{Separate route overlays: held perimeter versus breach}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/newport.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/newport.png}{\includegraphics[width=.78\textwidth]{images/operations/newport.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/newport.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.18,.16)--(.38,.42)--(.56,.58);
+\draw[blue,very thick,-{Stealth}] (.38,.42)--(.23,.68);
+\draw[blue,very thick,-{Stealth}] (.38,.42)--(.72,.72);
+\draw[green!60!black,very thick] (.46,.44) circle (.045);
+\draw[red,very thick] (.46,.44) circle (.075);
+
+\node[fill=white,opacity=.88,text opacity=1,align=center,font=\scriptsize] at (.18,.12) {Friendly\\perimeter};
+
+\node[fill=white,opacity=.88,text opacity=1,align=center,font=\scriptsize] at (.50,.52) {Central\\station};
+
+\node[fill=white,opacity=.88,text opacity=1,align=center,font=\scriptsize] at (.79,.78) {Main-attack\\lane};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.75]
+\draw[thick] (0,0) rectangle (10,6); \foreach \x in {1,...,9}{\draw[gray!30] (\x,0)--(\x,6);} \foreach \y in {1,...,5}{\draw[gray!30] (0,\y)--(10,\y);}
+\fill[green!15] (1,0.5) rectangle (4,2.2); 
+\node at (2.5,1.4){\scriptsize Friendly perimeter};
+\draw[blue,very thick,-{Stealth}] (2,1.8)--(4,3.4)--(6,4.2);
+\draw[blue,very thick,-{Stealth}] (4,3.4)--(2.5,5.2);
+\draw[blue,very thick,-{Stealth}] (4,3.4)--(8,5.2);
+
+\node at (4,3.1){\scriptsize central station}; 
+\node[red] at (8,5.5){\scriptsize main attack};
+\end{tikzpicture}}
+\caption{Newport route overlay. Blue arrows show the preliminary wave rotation; the red/green centre marks the breach-sensitive branch. The diagram shows route logic only; it is not a coordinate-accurate minimap.}
+\end{figure}
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.8]
+\draw[thick] (0,0) rectangle (10,5.8);
+\draw[blue,very thick,-{Stealth}] (2,1)--(4,3)--(7,4.6);
+\draw[green!60!black,very thick,-{Stealth}] (7,4.6)--(6,3.8);
+
+\node[fill=white] at (2,0.7){\scriptsize Friendly base};
+
+\node[fill=white] at (4,3.3){\scriptsize Romeo approach};
+
+\node[fill=white] at (7,5){\scriptsize Main attack};
+\draw[red,very thick,-{Stealth}] (8.8,5.2)--(6.5,4.1)--(5,3.4);
+
+\node[red,fill=white] at (8.3,5.45){\scriptsize Breach branch};
+\end{tikzpicture}
+\caption{Decision overlay: held perimeter gives the Romeo rescue window; a breach forces the harder Gunkan branch. This is a route/decision overlay, not a coordinate-accurate minimap.}
+\end{figure}
+
+\textbf{Class assignments.} A fast DD or carrier can handle distant surveillance tasks, but the core group must retain enough DPM to stop the next wave. A secondary-focused battleship should not sit behind the base: it is often the best ship to take the first wave's aggro and preserve cruisers' firing time.
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=WnGhCi1woVU}{WnGhCi1woVU}; \href{https://www.youtube.com/watch?v=WV7y71Jubp4}{WV7y71Jubp4}; \href{https://www.youtube.com/watch?v=m6GKfyDxPZg}{m6GKfyDxPZg}; \href{https://www.youtube.com/watch?v=V_1WkzGGTao}{V\_1WkzGGTao}.
+
+The most useful spawn-reading rule in the Newport videos is relational: the later wave positions are determined by the direction from the first wave to the second. The creator describes the third wave as appearing farther along the same progression, while the bonus wave follows the first-to-second direction. Do not memorize one fixed compass direction; identify the first wave, then infer the second and subsequent positions from the observed progression.
+
+A fast destroyer can exploit this by using Engine Boost immediately and moving toward the likely second/third/bonus sector rather than spending the opening on the first wave. This is a deliberate high-risk setup: the player is trading immediate damage for early positioning. It is appropriate only if the first wave is adequately covered by teammates and the destroyer can still return to the defence perimeter.
+
+The cruiser/destroyer "cheese" positions described in the videos depend on the actual first-wave spawn. The creator emphasizes waiting long enough to identify the second-wave direction before committing. For a slower battleship, the safer plan is to remain in a position that can support the central defence and tank the incoming force rather than trying to imitate the destroyer's flank route.
+
+\textbf{Practical decision sequence:}
+\begin{enumerate}
+\item At the opening, identify the first-wave sector and note the direction of the second wave.
+\item If you are a fast DD and the team has sufficient firepower on wave one, boost toward the later-wave lane.
+\item If the second wave appears on the opposite side from your expectation, do not continue a blind flank; turn toward the next objective and preserve a route back.
+\item Keep the bonus wave and final defence in mind. A successful early ambush is not useful if it leaves the installations uncovered.
+\end{enumerate}
+\chapter{Operation Aegis}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Liberate the five captured Liberty transports and escort them to the destination.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Convoy route and optional tasks determine whether the team stays together or sends a limited flank/detachment. Re-check mine-related and surveillance tasks before choosing the old route.\\\hline
+First priority & Enemy destroyers and high-output cruisers threatening the transports.\\\hline
+Execution & Intercept the first threats $\rightarrow$ secure the strategic area $\rightarrow$ protect the convoy through the channel $\rightarrow$ respond to the northwest counterattack $\rightarrow$ finish escort and late waves.\\\hline
+Avoid & Do not park at long range while the convoy moves into danger; keep moving and preserve a ship for any remote task.\\\hline
+Roster status & Wave/sector roster table is included in the chapter; use the live briefing for randomized tasks and any post-update changes.\\\hline
+Evidence / patch & Transcript supports alternative cruiser flank and priority targets; exact current wave roster remains briefing-dependent. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Keep Shchors alive, or rescue Captain Akulov by entering the marked circle after Shchors is sunk.
+\item Destroy five enemy ships within two minutes.
+\item Capture the strategic area.
+\item Destroy the three marked battleships Yuushi, Senshi and Kousotsu.
+\item Save all five transport ships.
+\item At Tier VIII+, two additional randomized tasks may be selected from the standard task pool.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item First enemy group moves south through the central lane; a second force can enter from the northwest to contest the strategic area.
+\item The captured convoy appears after the first engagement; its escort composition scales with tier.
+\item If the enemy escort reaches too far south, or a player pushes too far northeast before the escort is cleared, a powerful battleship reinforcement group can enter from the north.
+\item The final wave spawns progressively in the north/northeast; the three marked battleships appear after three named cruisers and may arrive as ships are sunk.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Opening interception}
+Advance north with the team. The first wave is a timed damage opportunity: concentrate fire to meet the five-kills-in-two-minutes task. Do not let the friendly Shchors drift unsupported into the centre.
+
+\subsection{Strategic area and northwest counterattack}
+Capture the area after the first wave, then be ready for the northwest counterattack. A fast DD can contest or finish the cap, but should not sail so far northeast that it triggers the battleship reinforcement condition.
+
+\subsection{Convoy interception}
+Destroy the captor ships before turning to escort the transports. Do not leave torpedo-capable enemy destroyers alive near the convoy. Protect all five transports; they are the actual victory condition.
+
+\subsection{Escort and final waves}
+The convoy route is long and narrow. Keep a screen ahead and on the threatened flank, while battleships and cruisers focus the incoming waves. Save speed boost and smoke for the final approach if possible.
+
+\section{Operational sequence and variant notes: convoy lanes and tiered waves}
+\textbf{Opening geometry.} The intended opening is through the gap between the two islands directly ahead of the friendly spawn, following Shchors and Fletcher. The common southern detour around the lower island delays engagement with the northern Vanguard and removes crossfire against the northwest group. It also leaves the forward group without a battleship to share aggro.
+
+\begin{center}\small
+\begin{longtable}{|p{0.16\textwidth}|p{0.25\textwidth}|p{0.51\textwidth}|}\hline
+\textbf{Wave} & \textbf{Sector / trigger} & \textbf{Roster}\\\hline
+Vanguard & North, travelling south through the central lane & The current Wiki describes up to five random ships from tier-bracket pools. VI--VII pool: Aoba, Tokachi, Mogami, Myōkō, Mutsu, Fusō, Akizuki, Shiratsuyu, Kagerō, Akatsuki. VIII--IX pool: Aoba, Tokachi, Mogami, Myōkō, Amagi, Yumihari, Kitakaze, Shimakaze, Kagerō, Yūgumo. IX+ pool: Hizen, Pommern, Musashi, Harugumo, Kitakaze, Shimakaze, Yamagiri, Yūgumo, Azuma, Yoshino, Ibuki, Zao.\\\hline
+Counterattack & Northwest & Five ships from a bracketed cruiser/battleship pool. This force is intended to retake the strategic area. Do not let it merge with the convoy escort group.\\\hline
+Convoy escort & Along the enemy convoy route & Five random cruisers: VI--VIII: Aoba, Mogami, Myōkō, Ibuki. IX+: Azuma, Yoshino, Clausewitz. The escort ships cannot use torpedoes or AA in the convoy phase.\\\hline
+Northern battleships & North / northeast, time- and kill-progress-dependent & Secondary group: VI--VIII: two Nagato and one Amagi; IX+: two Yamato and one Grosser Kurfürst. The three named battleships required by the task may be preceded by three named cruisers Kabi, Kadu and Kado.\\\hline
+Final northeast pressure & Northeast, spawns fill in as ships are sunk and time advances & VI--VII: up to three Ise, up to nine random cruisers (Gokase, Aoba, Myōkō, Omono) and up to three destroyers (Akizuki, Akatsuki, Kagerō, Shiratsuyu). VIII--IX: up to three Amagi, up to nine cruisers (Zao, Atago, Mogami, Ibuki, Suzuya) and up to three destroyers (Akizuki, Shimakaze, Yūgumo, Kitakaze). IX+: up to three Yamato, up to nine cruisers (Zao, Yoshino, Yodo, Clausewitz) and up to three Yamagiri.\\\hline
+\end{longtable}
+\end{center}
+
+\subsection{Step-by-step execution}
+\begin{enumerate}
+\item Move through the central island gap. Let Fletcher's smoke cover the approach, but keep a spotter outside it. BBs should be close enough to take aggro; cruisers should use the gap to fire across the Vanguard's path.
+\item Kill the Vanguard before chasing the northwest group. The strategic area is captured by this engagement; do not abandon it while the counterattack is still alive.
+\item As the northwest group appears, turn guns before turning the hull. Keep the team compact enough that the enemy cruisers cannot focus one isolated ship.
+\item The convoy escort is a DPM and aggro check. Focus the five cruisers in sequence, prioritizing whichever has the clearest route to the transports. Avoid allowing five cruisers to shoot the same forward ship simultaneously.
+\item Decide whether to send a northern detachment for the named battleships. Only detach if a healthy BB/cruiser pair and a fast support ship can do it while the main group continues to escort the transports.
+\item Keep one ship close to Shchors. If she sinks, immediately enter the rescue circle before the two-minute timer expires. The rescue is a positioning task, not a reason to charge through the enemy formation alone.
+\item Finish by staying with the Liberty ships. A transport reaching the destination can secure the primary even if all player ships are lost, but that is a recovery condition, not a plan.
+\end{enumerate}
+
+\subsection{Route overlays: main gap and optional northern detachment}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/aegis.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/aegis.png}{\includegraphics[width=.78\textwidth]{images/operations/aegis.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/aegis.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.14,.18)--(.36,.34)--(.54,.58)--(.78,.82);
+\draw[red,very thick,-{Stealth}] (.72,.92)--(.58,.72);
+\draw[orange,very thick,-{Stealth}] (.26,.58)--(.46,.66);
+
+\node[fill=white,font=\scriptsize] at (.19,.14){Start};
+
+\node[fill=white,font=\scriptsize] at (.55,.54){Island gap};
+
+\node[fill=white,font=\scriptsize] at (.78,.85){Convoy exit};
+
+\node[fill=white,font=\scriptsize] at (.77,.95){North group};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \foreach \x in {1,...,9}{\draw[gray!30] (\x,0)--(\x,6);} \foreach \y in {1,...,5}{\draw[gray!30] (0,\y)--(10,\y);}
+\draw[blue,very thick,-{Stealth}] (1,1)--(4,2.5)--(6,4)--(9,5.3);
+\draw[red,very thick,-{Stealth}] (8,5.8)--(6,4.4);
+\draw[orange,very thick,-{Stealth}] (2,4)--(4,4.5);
+
+\node at (1,0.6){\scriptsize Start}; 
+\node at (5,3.6){\scriptsize Gap}; 
+\node at (9,5.6){\scriptsize Exit};
+\end{tikzpicture}}
+\caption{Aegis main route. The forward gap is the default. The orange branch represents a controlled northern detachment for the named battleships; it is not a licence for the entire team to abandon the convoy.}
+\end{figure}
+
+\textbf{Avoid the false flank.} Sailing around the southern edge of the southern island is not a safe way to preserve HP: it sacrifices early damage, removes your aggro from the main group, and leaves you late to the northwest counterattack. The only sensible early detachment is a destroyer torpedo setup that remains able to rejoin the group.
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=haN5VQXP-18}{haN5VQXP-18}; \href{https://www.youtube.com/watch?v=zYWIzXkqmDY}{zYWIzXkqmDY}; \href{https://www.youtube.com/watch?v=d1YclwoB6Hk}{d1YclwoB6Hk}; \href{https://www.youtube.com/watch?v=j5HYv926K2c}{j5HYv926K2c}.
+
+The Aegis material demonstrates that more than one opening route can work. One cruiser replay deliberately takes the opposite side from the more familiar route, continuing to move rather than stopping early. This is useful when the team composition or spawn distribution leaves one flank under-covered. It is not a claim that the alternative flank is always superior.
+
+The videos also reinforce target priority: remove destroyers and high-output cruisers before spending time on low-threat targets. In a mixed lobby, check whether a submarine or another fast teammate has committed to the northern lane before duplicating that assignment. The battleship commentary stresses that a ship with insufficient penetration at the current angle should not repeatedly force low-probability citadel attempts; use HE, wait for a better angle, or select a more valuable target.
+
+The post-update Aegis replay notes mine-related secondary objectives and emphasizes relearning the operation after changes. Therefore, older pathing should be treated as provisional whenever the mission briefing introduces mines, a new capture task, or altered enemy behavior.
+\chapter{Operation Killer Whale}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} IV–VIII
+
+\textbf{Primary objective:} Destroy the enemy fighting ships and withdraw to the designated extraction area with at least half of the operational fleet.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Choose the harbour entry lane based on the team’s ability to clear the inner defenders, then decide whether to stay for additional targets or withdraw before extraction becomes unsafe.\\\hline
+First priority & Enemy destroyers/cruisers able to torpedo or rapidly damage the assault group; then the harbour objective ships.\\\hline
+Execution & Approach under mutual support $\rightarrow$ breach the harbour screen $\rightarrow$ destroy required targets $\rightarrow$ intercept reinforcements only if the objective group remains safe $\rightarrow$ withdraw together.\\\hline
+Avoid & Do not let the team split between farming the harbour and reaching extraction too late.\\\hline
+Roster status & Spawn and extraction logic is described, but the source set does not establish a complete per-bracket wave roster.\\\hline
+Evidence / patch & The chapter's route and reinforcement notes are the working reference; no transcript-derived exact spawn table is claimed. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Destroy forts and onshore facilities (18 structures in the documented variant).
+\item Destroy all five enemy support ships.
+\item Destroy marked battleships Fury and Dono.
+\item Destroy the first and second reinforcement groups (four marked ships).
+\item Stop all reinforcement ships from entering the haven.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The fleet enters through three channels; the force should split enough to clear the perimeter but remain mutually supporting.
+\item Enemy reinforcements sortie from the inner base after the initial raid.
+\item The extraction circle and reinforcement approach can vary by scenario tier/variant; the exit is a separate phase and cannot be ignored after the base is cleared.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Approach and breach}
+Split into lanes only if each lane has enough firepower. Destroy coastal guns and forts while advancing; avoid bunching in a channel where torpedoes or crossfire can punish the entire group.
+
+\subsection{Inner harbour}
+Kill the fighting ships and support ships. Support ships are easy to overlook because the visible combat ships attract attention; assign a fast ship to clear them.
+
+\subsection{Reinforcement interception}
+Watch the reinforcement approach and destroy the marked groups before they enter the haven. A DD can screen the channel and torpedo predictable exits, while cruisers remove enemy DDs.
+
+\subsection{Extraction}
+Stop farming once the base objectives are complete. Turn toward the designated circle early and ensure at least half of surviving operational ships enter it. A team that destroys everything but fails to withdraw loses.
+
+\section{Operational sequence and variant notes: base raid, reinforcement clock and extraction}
+Killer Whale has two different jobs separated by a hard transition: destroy six fighting ships inside the haven, then extract at least half of the surviving player ships. The secondary structure task requires 18 of 20 forts/facilities, not every structure.
+
+\begin{center}\small
+\begin{tabular}{|p{0.15\textwidth}|p{0.19\textwidth}|p{0.56\textwidth}|}\hline
+\textbf{Clock} & \textbf{Spawn} & \textbf{Known reinforcement group}\\\hline
+12:00 & First reinforcement wave if the six harbour warships are not already destroyed & Target Fury: Fusō at A1 with Fubuki; T-22 at C1; Nürnberg at A9.\\\hline
+09:15 & Second wave & Nürnberg at D1; Bayern at A8.\\\hline
+08:00 & Named target between waves 2 and 3 & Dono: Fusō at A1 with Aoba. This named spawn does not shift with early completion of the harbour objective.\\\hline
+06:30 & Third wave & Tier VI examples: Bayern, Nürnberg, Gaede.\\\hline
+03:45 & Fourth wave & Tier VII examples: Gneisenau, Yorck, Leberecht Maass.\\\hline
+01:45 & Fifth wave & Tier VIII examples: Bismarck, Admiral Hipper, Z-23.\\\hline
+\end{tabular}
+\end{center}
+The wave clock is conditional: if the six fighting ships are destroyed before 12:00, the later reinforcement sequence shifts earlier by the time saved, except for Dono and its Aoba escort.
+
+\subsection{Harbour targets and approach lanes}
+There are nine forts: two on each of the south, middle and north entrances, plus three inside the haven. The two northern entrance forts can usually be skipped for the 18-of-20 task. There are eleven onshore facilities; together with the nine forts they make twenty eligible structures. The six fighting ships are: Bayern and Gaede around I4; Nürnberg near J6; Nürnberg near F7; Bayern and Gneisenau in the J7 docks. The Gneisenau remains in the dock and has 6 km torpedoes.
+
+\begin{enumerate}
+\item Enter through the assigned channel with guns ready. The southern channel is the most dangerous because Gaede's torpedoes and the Bayern/Nürnberg crossfire punish a blind push.
+\item Use battleship AP or large-calibre cruiser AP against forts when within penetration range; otherwise use HE. Destroyer-calibre AP needs very close range (about 2 km) to penetrate forts. Do not assume cruiser SAP will work against every fort.
+\item Remove the Gaede early if taking the south route. Hydro is especially valuable before entering the narrow channel.
+\item Destroy the mobile Nürnberg and Bayern before they can split the team. Attack the docked Gneisenau from the western side where torpedo angles are better; do not sail broadside past the harbour mole.
+\item As soon as the six fighting ships are destroyed, the exit marker appears. Immediately assign a group to exit while the remaining ships finish nearby support ships and structures only if time permits.
+\item Do not chase the last transport or reinforcement across the map if the extraction count is not secured. The extraction is the win condition.
+\end{enumerate}
+
+\subsection{Exit variants: west versus north}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[scale=.82]
+\draw[thick,fill=blue!4] (0,0) rectangle (10,6);
+\draw[fill=gray!20] (3,1)--(4,1.2)--(4.5,3)--(3.7,5)--(2.5,4)--cycle;
+\draw[blue,very thick,-{Stealth}] (1,2)--(3,3)--(5,3.8);
+\draw[red,very thick,-{Stealth}] (5,3.8)--(1,5);
+\draw[green!60!black,very thick,-{Stealth}] (5,3.8)--(8.8,5.3);
+
+\node[fill=white] at (1,1.6){\scriptsize Player start};
+
+\node[fill=white] at (1,5.35){\scriptsize West exit F1};
+
+\node[fill=white] at (8.8,5.6){\scriptsize North exit A8};
+
+\node[fill=white] at (5,3.45){\scriptsize Haven};
+\end{tikzpicture}
+\caption{Killer Whale extraction branches. Follow the anchor marker shown in the live battle; do not infer the exit from your spawn side.}
+\end{figure}
+
+\textbf{Extraction arithmetic.} The requirement is at least half of the ships still afloat. With 7 alive, 4 must be in the circle; with 6 alive, 3; with 5 alive, 3; with 4 or 3 alive, 2; with 2 or 1 alive, 1. A ship outside the circle is not counted merely because its bow touches the edge; the ship's centre must be inside.
+
+\chapter{Operation Raptor Rescue}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Escort the repair ship Engineer to Raptor, allow repairs to complete, then escort Raptor to the exit.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Raptor's stop/waypoint changes the likely exit sector. Confirm the actual stop before committing to the late-game route; optional tasks can alter the route.\\\hline
+First priority & Threats to Engineer/Raptor and enemy destroyers near the escort route; later, the exit-lane attackers.\\\hline
+Execution & Reach Engineer $\rightarrow$ protect the repair $\rightarrow$ read Raptor's departure/stop $\rightarrow$ decide whether the carrier hunt is safe $\rightarrow$ cover the exit and final assault.\\\hline
+Avoid & Do not assume one fixed exit or chase the carrier while the repair ship/convoy is exposed.\\\hline
+Roster status & Stage/spawn-sector threat table is included; some lineups are grouped VI–VIII versus IX+ rather than a full three-bracket matrix.\\\hline
+Evidence / patch & Transcript set documents waypoint/exit branches, carrier paths, surveillance stations and final cruiser conditions; exact coordinates are not established. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Keep all three support ships (Engineer, Arsenal and Aviator) alive.
+\item Reach the rendezvous point before Raptor.
+\item Destroy three enemy ships within one minute.
+\item Destroy enemy carriers Haoto and Tatsu.
+\item At Tier VIII+, two randomized tasks may also be present.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The first enemy group appears west/north of the friendly start. The next wave attacks from either north or south.
+\item Raptor's route can use different exit and mid-map waypoint combinations; the final assault changes with the chosen route.
+\item Two enemy carriers exist from the start: one south with a destroyer/cruiser escort and one around the northern edge without escorts. Their exact routes depend on the variation.
+\item Two enemy destroyers later spawn on the western edge and will attack Raptor with torpedoes unless intercepted.
+\item Further random groups can spawn from one of four map corners; enemy spawn placement can shift away from nearby players.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Opening and repair rendezvous}
+Clear the western/northern first wave, then regroup toward Raptor. Do not leave the support ships behind. Engineer must reach Raptor to start repairs.
+
+\subsection{Carrier hunt decision}
+The enemy carriers are secondary objectives, not the primary mission. A fast cruiser or DD can intercept the southern carrier and its escorts; the northern carrier may require a different route. Do not send the whole team away from Raptor.
+
+\subsection{Western destroyer ambush}
+When the two western-edge destroyers appear, they are a direct torpedo threat to Raptor. This is a priority kill for DDs and cruisers. Keep hydro ready and do not let them approach unspotted.
+
+\subsection{Final escort}
+Read the exit and waypoint combination. The final wave attacks Raptor rapidly; keep the team within supporting distance rather than chasing the last distant carrier or cruiser.
+
+\section{Operational sequence and variant notes: four exit routes and spawn tables}
+Raptor Rescue is a route-reading operation. The final exit direction and Raptor's mid-map waypoint are the key branch indicators. The four-corner spawn variation means that a fixed flank plan is unsafe until the waypoint is visible.
+
+\begin{center}\small
+\begin{longtable}{|p{0.18\textwidth}|p{0.23\textwidth}|p{0.49\textwidth}|}\hline
+\textbf{Stage} & \textbf{Spawn sector} & \textbf{Threat / response}\\\hline
+Opening & West of player group & One destroyer (Hatsuharu for VI--VIII; Harugumo for IX+) followed by a battleship (Fusō/Hizen) and cruiser (Aoba/Azuma) emerging broadside from behind an island. Remove the DD first.\\\hline
+First escort wave & North or south, depending on route & Three heavy cruisers: VI--VIII Aoba/Myōkō/Mogami; IX+ Azuma/Yoshino/Clausewitz. Northern pattern uses A-line and C5/D5 approaches; southern pattern uses G7/G6 approaches.\\\hline
+Western ambush & Western map edge after Raptor starts moving & Two DDs: VI--VIII Hatsuharu and Fubuki; IX+ Kitakaze and Yūgumo. Their north/south ordering is opposite Raptor's mid-map waypoint. They seek a torpedo attack on Raptor.\\\hline
+Corner wave & One of four corners, with the exact pair dependent on exit and waypoint & The roster is route-specific; see the route matrix below. Do not chase this wave away from the escort group.\\\hline
+Final assault & Determined by exit and waypoint & The final wave is fast and can reach Raptor before the team if the escort screen is too far ahead.\\\hline
+\end{longtable}
+\end{center}
+
+\subsection{Final assault matrix}
+\begin{center}\scriptsize
+\begin{tabular}{|p{0.15\textwidth}|p{0.16\textwidth}|p{0.29\textwidth}|p{0.30\textwidth}|}\hline
+\textbf{Exit} & \textbf{Waypoint} & \textbf{VI--VIII composition} & \textbf{IX+ composition}\\\hline
+South & South & Aoba, Myōkō, Amagi, Kongō (J3 cruisers then J2 BBs), or Aoba/Myōkō/Kii/Nagato (G0 BBs then G1 cruisers) & Azuma, Yoshino, Amagi, Satsuma, or Azuma/Yoshino/Yamato/Satsuma\\\hline
+Middle & South & Aoba, Myōkō, Nagato, Kongō (A1), or Aoba/Yahagi/Mogami/Ibuki (A5 northern cruiser train) & Azuma, Yoshino, Yamato, Amagi, or Azuma/Shimanto/Clausewitz/Zao\\\hline
+Middle & North & H3 cruisers + J2 battleships + delayed Ibuki at J4 & H3 cruisers + J2 battleships + delayed Yoshino at J4\\\hline
+North & North & Aoba, Yahagi, Nagato, Kongō (E0 BBs then C0 cruisers), or Aoba/Furutaka/Mogami/Azuma near E9 & Azuma/Shimanto/Yamato/Amagi, or Yoshino/Clausewitz/Mogami/Azuma near E9\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{How to play the four route families}
+\begin{enumerate}
+\item Stay within one support cycle of Raptor and the repair group. The first cruiser wave should be engaged from a position that allows an immediate turn back toward the carrier.
+\item When Raptor starts moving, keep one DD hunter or hydro cruiser between the western edge and the convoy. Do not send all fast ships to the corner wave.
+\item Use the mid-map waypoint to identify the final assault matrix. Call the route in chat (North/North, Middle/South, etc.) so the team can pre-aim.
+\item If the final wave spawns on the far side, the closest ship should spot and kite; the rest should remain with Raptor. The objective is not to win a damage race on the spawn edge.
+\item The carrier secondary targets can be attacked early by long-range guns or aircraft, but only while the primary escort group remains protected.
+\end{enumerate}
+
+\subsection{Four-branch route overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/labyrinth.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/labyrinth.png}{\includegraphics[width=.78\textwidth]{images/operations/labyrinth.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/labyrinth.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.12,.16)--(.42,.36)--(.76,.82);
+\draw[red,very thick,-{Stealth}] (.42,.36)--(.12,.78);
+\draw[orange,very thick,-{Stealth}] (.42,.36)--(.88,.36);
+\draw[green!60!black,very thick,-{Stealth}] (.42,.36)--(.12,.16);
+
+\node[fill=white,font=\scriptsize] at (.76,.86){North exit};
+
+\node[fill=white,font=\scriptsize] at (.10,.82){West/south};
+
+\node[fill=white,font=\scriptsize] at (.90,.32){East branch};
+
+\node[fill=white,font=\scriptsize] at (.46,.32){Raptor waypoint};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.78]\draw[thick] (0,0) rectangle (10,6); \foreach \x in {1,...,9}{\draw[gray!30] (\x,0)--(\x,6);} \foreach \y in {1,...,5}{\draw[gray!30] (0,\y)--(10,\y);}
+\fill[blue!12] (4,2) circle (.5); 
+\node at (4,2){\scriptsize R};
+\draw[blue,very thick,-{Stealth}] (4,2)--(8,5.5);
+\draw[red,very thick,-{Stealth}] (4,2)--(1,5.5);
+\draw[orange,very thick,-{Stealth}] (4,2)--(9,2);
+\draw[green!60!black,very thick,-{Stealth}] (4,2)--(1,0.5);
+\end{tikzpicture}}
+\caption{Raptor route families. The live exit marker and mid-map waypoint select the actual branch; the arrows are route families, not exact ship coordinates.}
+\end{figure}
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=f6w5keCKcXs}{f6w5keCKcXs}; \href{https://www.youtube.com/watch?v=lGX15FD3IMQ}{lGX15FD3IMQ}; \href{https://www.youtube.com/watch?v=tAMxaHzEB6w}{tAMxaHzEB6w}; \href{https://www.youtube.com/watch?v=K5Xh3zDRqEI}{K5Xh3zDRqEI}.
+
+Raptor Rescue has unusually high route uncertainty because the convoy's stop/waypoint and exit direction affect later spawns. The creator describes two broad convoy outcomes: if Raptor stops at the first described waypoint, the exit is selected from one pair of sectors; if it stops at the alternate waypoint, the exit is selected from another pair. Use the convoy's actual movement and the revealed exit rather than committing to a fixed late-game route at the start.
+
+The transcript identifies two repeatable bonus carrier movements: one carrier appears with a destroyer and cruiser and follows a predictable loop; a second bonus carrier enters from a lower sector and moves upward. A fast ship can attempt an intercept, but should not abandon the primary convoy or ignore the random secondary objectives. Surveillance stations are worth capturing, not merely destroying: the creator explains that a captured station changes its spotting allegiance to the team.
+
+A destroyer replay also documents a useful AI quirk: some enemy cruisers and battleships may continue targeting a closer allied ship rather than a nearby destroyer, while their secondaries and torpedoes can still threaten the DD. The observed pattern varies by enemy and engagement; exploit it cautiously, never as a guarantee.
+
+For torpedo DDs, the creator warns that the 12 km torpedo build can be too slow to reload for certain early bonus targets, whereas 8 km torpedoes may be ready in time. This is a map-specific trade-off, not a general recommendation to abandon range.
+
+\textbf{Practical Raptor checklist:}
+\begin{itemize}
+\item Read the randomized secondary objectives before choosing the first flank.
+\item Track Raptor's waypoint and stop position; update the likely exit sector accordingly.
+\item Capture surveillance stations when possible so their spotting supports the team.
+\item Watch the two bonus-carrier routes and intercept only when the approach does not strand you away from the convoy.
+\item Do not assume enemy main guns will always target the closest spotted DD; monitor secondaries and torpedo threats separately.
+\end{itemize}
+\chapter{The Ultimate Frontier}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Escort at least eight transport aircraft to the aerodrome, then defend the aerodrome until evacuation completes.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Read which of the three attack lanes is active and whether randomized tasks have introduced extra DDs, cruisers, capture points or surveillance stations. A central position can support crossfire into two lanes.\\\hline
+First priority & Enemy destroyers and ships threatening the repair base/aircraft evacuation; prioritize objective threats over a distant carrier.\\\hline
+Execution & Clear the initial DD threat $\rightarrow$ support aircraft evacuation $\rightarrow$ defend the repair base $\rightarrow$ cover the active attack lane(s) $\rightarrow$ counterattack only when the defence is stable.\\\hline
+Avoid & Do not assume the hill or carrier route is always the best position; random tasks can invalidate a memorized route.\\\hline
+Roster status & No complete per-bracket roster table is established by the available source set; the chapter focuses on lane and defence-wave logic.\\\hline
+Evidence / patch & Transcript supports three-lane defence and a Shimakaze route baseline; exact sector coordinates are not established. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Save at least 43 supply aircraft.
+\item Keep at least two forts alive.
+\item Defend the repair base.
+\item Destroy carrier Raptor.
+\item Sink two ships attacked by the aerodrome attack squadrons.
+\item At Tier VIII+, randomized tasks may add two additional objectives.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item Battleships generally spawn north; other players spawn south as reinforcements. Initial enemy destroyers approach the southern group.
+\item Transport aircraft enter from three possible locations; enemy AA cruisers spawn around the second and third entrances.
+\item The second phase has three attack waves; each wave can spawn east, south or west, with each direction used at most once.
+\item Three destroyers code-named Whiskey appear around the second wave and head for the repair base. If they reach it, the repair-base task fails.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Initial destroyer interception}
+Remove the first enemy DDs before they can flee or threaten the base. Battleships should begin positioning to hit the central American group; cruisers should prioritize AA ships.
+
+\subsection{Aircraft evacuation phase}
+Protect the transport routes by killing AA cruisers near the second and third entrances. Destroyers should screen the approaches and intercept any ship that threatens the repair base.
+
+\subsection{Repair base defence}
+When Whiskey appears, it becomes the immediate priority. A fast DD or cruiser should intercept; the rest of the team should not abandon the base to chase Raptor.
+
+\subsection{Three-wave defence and counterattack}
+Hold the aerodrome against the three attack directions. Use the repair base between waves. Only launch a counterattack toward Raptor when the base is secure and the team has enough ships to hold the objective.
+
+\section{Operational sequence and variant notes: aircraft approach lanes and defence waves}
+This operation has two distinct phases: escort enough transport aircraft to the aerodrome, then defend the aerodrome while the remaining evacuation completes. The aircraft are the first priority; a cruiser that survives to fire at the transport flight can cause more mission damage than a battleship.
+
+\begin{center}\small
+\begin{tabular}{|p{0.17\textwidth}|p{0.22\textwidth}|p{0.51\textwidth}|}\hline
+\textbf{Stage} & \textbf{Trigger / sector} & \textbf{Verified composition and cue}\\\hline
+Opening scouts & Players split: most near the 10-line; BBs may spawn around D5 & Two enemy DD scouts: VI--VII Nicholas/Mahan; VIII--IX Fletcher/Sims; X+ Fletcher/Gearing. They may flee toward E5 if approached closely.\\\hline
+Aircraft arrivals & Three possible approach origins & Protect the aircraft lanes. AA cruisers spawn at the second and third entry points; their class/tier rises with the enemy bracket.\\\hline
+Central task force & Opposite side, central map & VI--VII: Indianapolis, New Mexico, New York, Wyoming. VIII--IX: Tulsa, North Carolina, California, Arizona. X+: Salem, Iowa, North Carolina, Colorado. BBs turn northwest near H8; cruisers pursue the nearest player.\\\hline
+Stage-two wave 1 & One of east, south or west; each location used at most once & Three cruisers. VI--VII Omaha/Pensacola; VIII--IX Atlanta/Cleveland/Baltimore; X+ Tulsa/Seattle/Vallejo/Baltimore.\\\hline
+Stage-two wave 2 & One of the remaining sectors & Two cruisers plus one BB. VI--VIII: Omaha/Pensacola/Wichita/Cleveland plus Colorado or North Carolina. VIII--IX: Cleveland/Baltimore/Des Moines/San Diego plus Alabama or Massachusetts. X+: Seattle/Des Moines/Buffalo/Worcester plus Georgia or Missouri.\\\hline
+Stage-two wave 3 & Last unused sector & Two DDs, two cruisers and one BB. The exact pool rises by bracket; expect DDs to be the most immediate threat to the repair base and installations.\\\hline
+Whiskey destroyers & As wave 2 spawns; F5 or F7 & Three DDs from the tier-specific pool. Their route targets the repair base; kill them before they reach it.\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{Raptor side objective.} Raptor spawns at G2 from the beginning: Ranger for VI--VII, Hornet for VIII--IX, Franklin D. Roosevelt for X+. It does not launch planes until spotted or stage two begins. If detected and sufficiently damaged, or when 8:30 remains, it attempts to escape southeast with three escorts. Long-range BBs can damage it early, but do not sacrifice the transport-aircraft defence to do so.
+
+\subsection{Tactical execution}
+\begin{enumerate}
+\item The first two enemy DDs are the opening kill priority. If they flee, do not chase them into the centre until the aircraft lanes and AA cruisers are under control.
+\item Destroy the AA cruisers near the second and third aircraft approach points before the aircraft enter their range. Do not focus the central BBs while a cruiser is still shooting down the evacuation flights.
+\item Keep a ship near the repair base. When the Whiskey DDs spawn at F5/F7, call them out and intercept immediately; losing the repair base removes a major sustain tool.
+\item During stage two, read which of east/south/west has already been used. The next wave uses one of the unused sectors. Do not position the whole team on a sector already consumed.
+\item Use the repair zone between waves, but leave it when the next attack is approaching. Raptor is a secondary target; protect the aerodrome first.
+\end{enumerate}
+
+\subsection{Three-sector defence overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/rouen_atoll.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/rouen_atoll.png}{\includegraphics[width=.78\textwidth]{images/operations/rouen_atoll.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/rouen\_atoll.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.15,.18)--(.42,.42);
+\draw[red,very thick,-{Stealth}] (.16,.84)--(.48,.58);
+\draw[red,very thick,-{Stealth}] (.86,.62)--(.58,.55);
+\draw[red,very thick,-{Stealth}] (.50,.95)--(.52,.66);
+
+\node[fill=white,font=\scriptsize] at (.20,.12){Friendly start};
+
+\node[fill=white,font=\scriptsize] at (.50,.48){Aerodrome};
+
+\node[fill=white,font=\scriptsize] at (.15,.89){West};
+
+\node[fill=white,font=\scriptsize] at (.89,.66){East};
+
+\node[fill=white,font=\scriptsize] at (.50,.98){South};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (1,1)--(5,3); \draw[red,very thick,-{Stealth}] (1,5)--(5,3); \draw[red,very thick,-{Stealth}] (9,4)--(5,3); \draw[red,very thick,-{Stealth}] (5,5.8)--(5,3); 
+\node at (5,3.3){\scriptsize Aerodrome}; 
+\node at (1,0.6){\scriptsize Start};\end{tikzpicture}}
+\caption{The stage-two attack can use east, south and west once each. The diagram shows the three approach sectors converging on the aerodrome; check the live sequence before moving.}
+\end{figure}
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=wywOisvueAI}{wywOisvueAI}; \href{https://www.youtube.com/watch?v=QNtmoap5ctw}{QNtmoap5ctw}; \href{https://www.youtube.com/watch?v=Nb3exlugyeA}{Nb3exlugyeA}; \href{https://www.youtube.com/watch?v=MLZIXq5DKsI}{MLZIXq5DKsI}; \href{https://www.youtube.com/watch?v=XehZeVjl3Ic}{XehZeVjl3Ic}; \href{https://www.youtube.com/watch?v=8YO7B2tPQNY}{8YO7B2tPQNY}; \href{https://www.youtube.com/watch?v=kPn8YACS1is}{kPn8YACS1is}.
+
+The most important positioning lesson is to avoid automatically taking the high hill position. One Hindenburg replay argues that a central position gives better firing angles into two of the three attack lanes: the waves approach from three sectors, and the central firing position can catch two of them broadside. The exact squares shown in the replay are not recoverable from the text transcript, so this manual does not invent grid coordinates.
+
+The Shimakaze route described in the videos is a sequence rather than a static flank: deal with the enemy destroyers first, move down the battleship lane to launch torpedoes, then use the small island recess as concealment while preparing for the carrier. The creator explicitly warns that the post-update bonus cruiser, bonus destroyer, capture areas, and surveillance stations can disrupt the old route. The old route should therefore be treated as a baseline, not a guaranteed safe path.
+
+A cruiser replay recommends a central opening, then rotating between the lower wave and the two side approaches. It also describes an early carrier appearing in one of the opening sectors. The carrier is not automatically the highest priority: enemy destroyers and dangerous cruisers that can damage the team may need to be removed first.
+
+\textbf{Practical decision sequence:}
+\begin{enumerate}
+\item Prefer a central crossfire position when your ship has the range and survivability to use it.
+\item Identify which of the three attack lanes is the immediate threat; do not tunnel on the carrier.
+\item A stealth DD should remove or help remove the enemy DDs before committing to the long battleship flank.
+\item Re-check the bonus objectives and capture locations before using the old Shimakaze island-recess route.
+\end{enumerate}
+\chapter{Operation Narai}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} V–VIII
+
+\textbf{Primary objective:} Secure the landing zone by protecting the troop transports and eliminating the defenders; complete the landing or destroy all defenders as required by the live objective.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Assign the team to the three mission routes before the split: harbour/landing force, transports/escort, and the route needed to neutralize the major threats. Rebalance if one group is understrength.\\\hline
+First priority & Enemy ships able to destroy troop transports or deny the landing zone; then high-value harbour defenders.\\\hline
+Execution & Clear the opening screen $\rightarrow$ split by route with explicit assignments $\rightarrow$ protect transports $\rightarrow$ secure the landing zone $\rightarrow$ finish remaining defenders without abandoning the objective.\\\hline
+Avoid & Do not send too many ships down the same route while leaving the transports or landing zone unsupported.\\\hline
+Roster status & Route and objective sequence are described; no complete per-bracket enemy roster is asserted.\\\hline
+Evidence / patch & Route sequence retained from the chapter and cited walkthroughs; check the live briefing for task variations. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Keep the lead transport alive.
+\item Escort all non-lead transports to the landing zone.
+\item Land the required number of troops (threshold shown in the current briefing).
+\item Destroy aircraft carrier King.
+\item Destroy the escaping enemy transport group.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The friendly convoy begins in the northwest and advances toward the harbour. The first enemy group approaches from the south behind an island.
+\item A second wave arrives southeast/south of the convoy; later enemy ships appear around the harbour mouth and inner channels.
+\item A northern route can lead to carrier King and its escorts; a southern route can intercept the escaping enemy convoy.
+\item The harbour defence and reinforcement groups are triggered as the convoy approaches the landing zone.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Initial screen}
+Move ahead of the transports and remove the first southern group. Do not let torpedo-capable ships reach the convoy.
+
+\subsection{Split into mission groups}
+One fast ship or small group can hunt King; another can intercept the escaping convoy; the main force escorts the transports and removes the ships threatening the landing.
+
+\subsection{Harbour approach}
+The harbour mouth is a dangerous crossfire. Keep destroyers ahead of the transports and use smoke to cover the convoy only when the team can still spot targets.
+
+\subsection{Landing zone}
+Destroy shore installations and ships that threaten troop landing. If the convoy is safe, finish the carrier/transport secondary targets without sacrificing the main objective.
+
+\section{Operational sequence and variant notes: the three-route split}
+Narai is easiest when the team deliberately divides after the second enemy group. The main convoy must reach the landing zone, but two optional routes can remove the escaping transport group and the aircraft carrier King. The split should be based on ship speed and condition, not on who happens to be closest.
+
+\begin{center}\small
+\begin{tabular}{|p{0.18\textwidth}|p{0.25\textwidth}|p{0.49\textwidth}|}\hline
+\textbf{Phase} & \textbf{Spawn / route} & \textbf{Enemy group and task}\\\hline
+Opening group & South of convoy, behind island & Émile Bertin, Nicholas, New York. Remove Nicholas before it torpedoes the convoy; then punish New York's broadside.\\\hline
+Second group & Southeast and behind southern islands & Queen Elizabeth, Leander, Farragut. Farragut can trigger the escaping convoy movement when damaged or when a transport is lost.\\\hline
+Northern carrier route & East on B/C line; Dallas appears behind D7; La Galissonnière near harbour mouth & A fast cruiser/DD pair can intercept USS King and its escorts. Do not send a slow BB.\\\hline
+Southern transport route & South/southeast toward I3 and lower-left escape corner & Queen Elizabeth, Farragut and the HQ transport group. Destroy the HQ transport before it passes the bend and escapes.\\\hline
+Main convoy route & Follow landing convoy toward harbour & La Galissonnière, Dallas, Leander and fort at F7; then Missouri “Little Trouble” near E6. Kill torpedo-capable cruisers/DDs before focusing the Missouri.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Route assignments}
+\begin{enumerate}
+\item At start, all ships should move ahead of the transports far enough to intercept the first group, but not so far that the convoy is left without cover.
+\item After the second group, assign one fast cruiser or DD to the northern carrier route; one 30-knot-plus ship to the southern transport route; everyone else stays with the main convoy.
+\item The southern interceptor should attack Farragut and the HQ transport immediately. The HQ transport is the time-critical target; once it reaches the bottom-left corner it despawns and the secondary is lost.
+\item The northern interceptor should kill the DD/cruiser escorts before the carrier escapes. If no suitable ship is available, do not split the main convoy group too thinly.
+\item The main convoy group should eliminate the two torpedo cruisers, then concentrate on Missouri “Little Trouble”. Do not sail into its torpedo range broadside.
+\item Once the landing zone is secure, protect the transports and complete the troop landing. A secondary carrier or transport kill is never worth allowing the primary convoy to be destroyed.
+\end{enumerate}
+
+\subsection{Three-route overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/sunda_islands.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/sunda_islands.png}{\includegraphics[width=.78\textwidth]{images/operations/sunda_islands.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/sunda\_islands.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.12,.82)--(.42,.64)--(.68,.50);
+\draw[red,very thick,-{Stealth}] (.45,.55)--(.25,.20);
+\draw[orange,very thick,-{Stealth}] (.45,.55)--(.84,.82);
+
+\node[fill=white,font=\scriptsize] at (.14,.86){Convoy};
+
+\node[fill=white,font=\scriptsize] at (.25,.16){Transport intercept};
+
+\node[fill=white,font=\scriptsize] at (.86,.86){King route};
+
+\node[fill=white,font=\scriptsize] at (.65,.44){Landing zone};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (1,5)--(5,3)--(8,2); \draw[red,very thick,-{Stealth}] (5,3)--(2,0.5); \draw[orange,very thick,-{Stealth}] (5,3)--(9,5.5); 
+\node at (8,1.6){\scriptsize Landing zone};
+\node at (2,0.2){\scriptsize HQ convoy};
+\node at (9,5.8){\scriptsize King};\end{tikzpicture}}
+\caption{Narai route overlay: blue is the main landing convoy, red is the southern transport interception, orange is the northern carrier interception. Relative positions are schematic; use the in-game minimap for exact cells.}
+\end{figure}
+
+\chapter{Operation Hermes}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Escort flagship Ruan and the French squadron to the designated exit while preserving the flagship.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & The storm-front/exit side determines the opening engagement and the mirrored route. Use the actual exit direction to select the matching flank.\\\hline
+First priority & Enemy destroyers and ships threatening Ruan; also remove battleships that can punish allied BBs forced to angle.\\\hline
+Execution & Deal with scout aircraft if useful $\rightarrow$ stay on the first storm-front side $\rightarrow$ regroup at Ruan's repair pause $\rightarrow$ intercept edge reinforcements $\rightarrow$ protect the final exit.\\\hline
+Avoid & Do not follow a memorized north-side route when the storm/exit is mirrored.\\\hline
+Roster status & Enemy roster and storm/route variants are tabulated where available; confirm the live exit side before applying the mirrored sequence.\\\hline
+Evidence / patch & Transcript directly describes north-exit wave progression and the mirrored opposite-side route. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Keep Ruan above 50% HP.
+\item Destroy five enemy battleships or the alternate task of destroying 20 enemy ships.
+\item Destroy the required number of enemy aircraft.
+\item Destroy carrier Adler.
+\item Finish with at least three allied battleships afloat.
+\item Tier VIII+ may receive randomized tasks.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The storm front enters from either the north or south; the direction reveals the first enemy group and often indicates the exit route.
+\item The second and subsequent enemy groups appear on the opposite side and then on the same broad route as the initial group.
+\item At halftime, Ruan pauses for repairs and a German reinforcement group appears at the map edge closest to the pause point.
+\item The final half includes carrier Adler, cruiser escorts and destroyers rushing the exit.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Scout aircraft}
+Shoot down the initial unarmed scout aircraft if the team wants to reduce later air pressure. Allowing them through increases subsequent aircraft attacks, but may be a deliberate XP choice.
+
+\subsection{Storm-front side}
+Use the storm to improve concealment and reduce incoming dispersion. Keep the team on the side of the first enemy group; do not scatter to chase isolated targets.
+
+\subsection{Halftime repair}
+Regroup around Ruan during the repair pause. This is the best time to heal and reposition. Assign a fast ship to intercept the edge reinforcement if it threatens the flagship.
+
+\subsection{Final assault}
+Protect Ruan from the carrier group and destroyers rushing the exit. A DD should screen the exit lane and use torpedoes against the predictable approach; cruisers should remove enemy DDs.
+
+\section{Operational sequence and variant notes: storm direction determines the route}
+Hermes is a mirrored operation. The first enemy division emerges from the thunderstorm front; the second division and the battleship group then use the opposite island sector. The storm therefore tells you which side to prepare before the first ship is spotted.
+
+\begin{center}\small
+\begin{tabular}{|p{0.15\textwidth}|p{0.25\textwidth}|p{0.53\textwidth}|}\hline
+\textbf{Phase} & \textbf{Spawn cue} & \textbf{Enemy roster}\\\hline
+Scout aircraft & South map border, opening & Several unarmed scout squadrons. Shoot them down to prevent heavier follow-up air attacks; deliberately allowing them through is an XP/plane-kill choice, not the safe default.\\\hline
+First division & Out of the storm front & VI--VII: two DDs and Nürnberg. VIII--IX: Gustav-Julius Maerker, Felix Schultz, Hipper. X+: Elbing, Felix Schultz, Brindisi.\\\hline
+Second division & Opposite side, a few minutes later & VI--VII: two DDs and Yorck. VIII--IX: Z-35, Z-46, Ägir. X+: Felix Schultz, Z-52, Roon.\\\hline
+Battleships & Same sector as second division, behind islands & VI--VII: Scharnhorst, Gneisenau, Tirpitz, Bayern. VIII--IX: Pommern, Friedrich der Grosse, Bismarck, Tirpitz. X+: Preussen, Friedrich der Grosse, Hannover, Schlieffen.\\\hline
+Halftime repair & Ruan pauses for 100 seconds & Ruan heals nearby allies. A heavy enemy ship with three escorts spawns at A10 or J1, whichever is closer to the repair location.\\\hline
+Final approach & North-west and exit lane & Carrier Adler with cruiser group, then DD and cruiser reinforcements rushing the exit. Tier bracket upgrades the ships.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{North-front and south-front branches}
+\begin{itemize}
+\item If the storm enters from the north, the first division appears with it; the second division and battleships will arrive on the opposite side. Reverse the assignment if the storm enters from the south.
+\item Use the storm to reduce incoming dispersion and return to standard concealment seven seconds after firing. Ships inside the storm can take more aggressive angles than they should in open weather, but should not expose a broadside to the battleship group.
+\item Destroy the scout planes unless the team deliberately wants the extra aircraft to shoot down. One plane escaping can increase later air pressure.
+\item During the 100-second halftime pause, move into Ruan's repair aura and repair before the second half. Do not leave the whole team behind the flagship; keep a screen toward the next spawn.
+\item In the second half, kill DDs that can reach the exit and cruisers that can punish Ruan. The carrier is important, but not at the expense of the flagship's HP.
+\end{itemize}
+
+\subsection{Storm-mirror overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/hermes.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/hermes.png}{\includegraphics[width=.78\textwidth]{images/operations/hermes.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/hermes.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.50,.12)--(.50,.88);
+\draw[red,very thick,-{Stealth}] (.18,.82)--(.48,.62);
+\draw[orange,very thick,-{Stealth}] (.82,.18)--(.52,.42);
+
+\node[fill=white,font=\scriptsize] at (.50,.08){Ruan route};
+
+\node[fill=white,font=\scriptsize] at (.16,.87){North storm};
+
+\node[fill=white,font=\scriptsize] at (.84,.13){South-side follow-up};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (5,.3)--(5,5.7); \draw[red,very thick,-{Stealth}] (1,5.5)--(4,4); \draw[orange,very thick,-{Stealth}] (9,.5)--(6,2.5); 
+\node at (1,5.8){\scriptsize North-front};
+\node at (9,.2){\scriptsize South-front};\end{tikzpicture}}
+\caption{Hermes is mirrored by the storm direction. The first division appears with the storm; later groups use the opposite sector.}
+\end{figure}
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=ViXvbKHboXg}{ViXvbKHboXg}; \href{https://www.youtube.com/watch?v=1fbe14HupjQ}{1fbe14HupjQ}; \href{https://www.youtube.com/watch?v=yZnKqSBzmiE}{yZnKqSBzmiE}; \href{https://www.youtube.com/watch?v=3FesLquqaR8}{3FesLquqaR8}.
+
+Hermes is strongly exit-direction dependent. The creator repeatedly states that the exit point determines the sequence and side of the enemy waves. In one example, a northern exit corresponds to the first wave in one sector, the second wave farther along the route, and the later waves concentrated in the upper-left area. In another replay, the exit is on the opposite side and the battleship waves follow the corresponding mirrored route. The useful rule is to identify the exit early and mirror the route; do not copy a single screenshot route into every battle.
+
+For a stealth torpedo destroyer, the creator prioritizes the battleship with 32 mm overmatch because it can punish allied battleships that are trying to angle. Removing that threat early allows the team's battleships to angle more safely against the remaining force. This is a more useful objective than simply torpedoing whichever large ship is closest.
+
+The replay also shows the value of coordinating with the surface group: the DD should take a high-value torpedo angle while the team's cruisers and battleships remove the first destroyer/cruiser group. A DD that remains too far away from the main fight may fail to contribute before the next wave arrives.
+\chapter{Operation Cherry Blossom}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Defend the landing Marines and transports, then destroy the enemy aerodromes as the operation progresses.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Reach the northern engagement area early, then adapt to night detection and the landing/airfield phase rather than remaining on the opening flank.\\\hline
+First priority & Enemy destroyers and cruisers able to threaten landing forces; use radar/hydro windows to expose them.\\\hline
+Execution & Move to the northern engagement area $\rightarrow$ defend the landing force $\rightarrow$ manage concealment and detection $\rightarrow$ reposition for the aerodrome assault $\rightarrow$ clear the final defenders.\\\hline
+Avoid & Do not preserve concealment at the cost of arriving too late to influence the landing or airfield objective.\\\hline
+Roster status & Tier-grouped roster information is included in the chapter; exact spawn sectors remain conditional on the recorded variant.\\\hline
+Evidence / patch & Transcript supports early northern positioning, stealth-DD torpedo opportunities and detection timing. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Protect the Marines/landing force and transport convoy.
+\item Destroy the enemy aerodromes.
+\item Preserve the required allied forces until the next phase.
+\item At Tier VIII+, two randomized tasks may be added.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The operation begins at night with Japanese cruiser forces threatening the beachhead.
+\item Enemy groups approach the landing zone and later the airfield objectives; the operation transitions from defensive escort to offensive strike.
+\item The airfield phase involves coastal installations and defending ships; the map's islands and channels create close-range ambush lanes.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Night defence}
+Stay near the landing force. Destroy the fast enemy cruisers before they can concentrate fire on the Marines or convoy.
+
+\subsection{Protect and reposition}
+Do not chase a fleeing ship so far that the landing force is left exposed. Use smoke and island cover to protect the objective while maintaining enough spotting.
+
+\subsection{Airfield assault}
+Once the defensive phase is secure, move toward the aerodrome objectives. Cruisers and battleships should clear defenders; DDs should scout the approach and torpedo ships emerging from channels.
+
+\subsection{Final clean-up}
+Destroy remaining installations and ships required by the briefing. Check the task panel because the random secondaries can change which remote targets matter.
+
+\section{Operational sequence and variant notes: night detection, landing defence and aerodrome assault}
+Cherry Blossom's night mechanics change the opening more than most players expect: visibility is capped at 17.5 km, ship detectability is reduced by 40%, main/secondary dispersion is increased by 20%, and gun bloom after firing is reduced to 7 seconds. Illumination flares restore detection out to 17.5 km inside their circles. The first four enemy DDs can therefore be close before most ships see them.
+
+\begin{center}\small
+\begin{tabular}{|p{0.16\textwidth}|p{0.22\textwidth}|p{0.52\textwidth}|}\hline
+\textbf{Phase} & \textbf{Spawn} & \textbf{Tier VI--VII / VIII--IX / X+}\\\hline
+Opening DD wave & North, immediately after start & VI--VII: 2 Hatsuharu + 2 Shiratsuyu. VIII--IX: Kitakaze, Akizuki, Yūgumo, Harugumo. X+: 2 Kitakaze + 2 Harugumo. Their torpedoes may be ready within about 10 seconds.\\\hline
+Shore bombardment cruisers & About 5--10 seconds after the DDs are sunk & VI--VII: two Myōkō; VIII--IX: Ibuki and Suzuya; X+: Zao and Yoshino. They initially hold position and shell the landing forces.\\\hline
+Allied carrier support & After the first primary objective is completed & Two Fletchers and two allied carriers arrive and move toward the centre.\\\hline
+Bay assault / Atago & Atago tries to flee south, then turns back near the map edge & Atago is a secondary target. Tier X+ Atago takes reduced damage. Additional defenders vary by bracket: VI--VII Akizuki, Shiratsuyu, Myōkō, Mogami; VIII--IX Harugumo, Kitakaze, Azuma, Zao; X+ Harugumo, Yamagiri, Yoshino, Clausewitz.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Execution}
+\begin{enumerate}
+\item The ship with the longest radar or hydro should activate first when the DDs become likely to be within range. Do not waste all radar charges before the DD wave has closed.
+\item Focus the destroyers in the first seconds. They threaten the transports and marines with torpedoes; broadside cruisers are a lower priority until the DDs are controlled.
+\item After the DDs die, delete the stationary shore-bombardment cruisers while they are still easy to hit. A battleship should take the first shot if it can punish a broadside.
+\item Protect the landing regiments until the primary stage advances. Aerodromes are invulnerable or damage-reduced before the relevant stage; do not waste shells on them early.
+\item When the bay assault begins, destroy Atago early and keep one ship watching the two new DDs near B6. They can threaten the allied carriers or any player between them and the carriers.
+\item Use HE or SAP against aerodromes; most AP shells over-penetrate their low-armour structures. Keep the Midway repair zone for damaged ships, not for full-health farming.
+\end{enumerate}
+
+\subsection{Night opening and harbour assault overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/empress_augusta_bay.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/empress_augusta_bay.png}{\includegraphics[width=.78\textwidth]{images/operations/empress_augusta_bay.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/empress\_augusta\_bay.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[red,very thick,-{Stealth}] (.48,.92)--(.48,.66);
+\draw[blue,very thick,-{Stealth}] (.20,.18)--(.48,.38)--(.75,.72);
+\draw[orange,very thick,-{Stealth}] (.76,.78)--(.58,.52);
+
+\node[fill=white,font=\scriptsize] at (.48,.96){Opening DDs};
+
+\node[fill=white,font=\scriptsize] at (.18,.14){Player group};
+
+\node[fill=white,font=\scriptsize] at (.80,.76){Bay / aerodromes};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[red,very thick,-{Stealth}] (5,5.8)--(5,4); \draw[blue,very thick,-{Stealth}] (1,1)--(5,3)--(8,5); \draw[orange,very thick,-{Stealth}] (8,4.5)--(6,3.5); 
+\node at (5,4.3){\scriptsize DD screen};
+\node at (8,5.4){\scriptsize Bay};\end{tikzpicture}}
+\caption{Cherry Blossom: close the northern DD approach first, then advance into the bay to suppress the defenders and aerodromes.}
+\end{figure}
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=8eLKPBCeptc}{8eLKPBCeptc}; \href{https://www.youtube.com/watch?v=X_Ipi6G4L4o}{X\_Ipi6G4L4o}.
+
+The Cherry Blossom material emphasizes reaching the northern engagement area quickly. A stealth DD may preserve its speed and concealment on the approach rather than opening fire early. The creator's Shimakaze route aims to reach a position from which it can torpedo the enemy cruisers/clouds before the rest of the team commits to the later destroyer engagement. The transcript distinguishes damage output from damage-per-minute: a torpedo strike against a broadside or predictable turn can create more immediate team value than farming an angled target with low expected torpedo hit probability.
+
+The cruiser commentary highlights the value of radar and hydro timing. In one described engagement, the player waits roughly 25 seconds after being spotted before using radar, with hydro following to expose the destroyers during the engagement. This is an example from a particular ship and replay, not a universal fixed timer. Use consumables when the enemy DDs are in useful range and allies can exploit the information.
+
+The videos also warn against showing broadside to Japanese torpedoes. Their wide spreads make turning broadside across the launch direction especially dangerous; angle into the threat when possible.
+\chapter{Arctic Convoy}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Rendezvous with the allied transports and escort at least one transport to the destination.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Most enemy pressure is described along the A-line and 10-line; a smaller group threatens the opposite-side Liberty-ship task. Detach one, at most two, ships only if the main group can handle the larger concentration.\\\hline
+First priority & Enemy destroyers and mine threats on the active transport lane; then ships threatening the main convoy.\\\hline
+Execution & Rendezvous with transports $\rightarrow$ keep players inside escort zones $\rightarrow$ clear mines/DD threats ahead $\rightarrow$ split minimally for the isolated task $\rightarrow$ regroup for the final approach.\\\hline
+Avoid & Do not send a large group after the side objective or let transports stop because nobody remains in their escort zone.\\\hline
+Roster status & Transport start positions are randomized; transcript supports broad threat lanes, not a complete per-bracket roster.\\\hline
+Evidence / patch & Transcript gives broad lane distribution and one bonus-task condition; spawn shifts occur. Exact grid positions and full roster not confirmed. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Escort the maximum possible number of transports to safety.
+\item Keep transports moving by maintaining a player ship within their escort zones.
+\item Complete operation-specific secondary tasks shown in the briefing; some involve mine-laying aircraft or destroyer threats.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item Transports appear in smoke at random locations and follow distinct routes toward the central port.
+\item A transport stops and deploys smoke if no player remains inside its escort zone.
+\item Enemy forces include fast destroyers and mine-laying aircraft; the threat direction depends on which transport route is activated.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Rendezvous}
+Split the team to reach transport zones quickly, but do not leave a lone fragile ship isolated. A DD or fast cruiser is ideal to activate and accompany a remote transport.
+
+\subsection{Escort movement}
+Stay inside the escort radius. If you leave, the transport may stop; rotate between transports only when another teammate is already maintaining the escort.
+
+\subsection{Mine and destroyer threats}
+Watch the sea lane ahead of each transport. Use hydro and maneuvering to avoid torpedoes and minefields; remove enemy DDs before they can repeatedly attack the convoy.
+
+\subsection{Final approach}
+Protect the transports as they converge on the port. The team should not abandon a nearly completed escort to chase an enemy far outside the route.
+
+\section{Operational sequence and variant notes: rendezvous selection and minefield clearance}
+The three transports are randomly located under smoke and each follows its own route toward the central rendezvous/exit. A transport only advances while at least one player remains inside its escort zone; if left unattended it stops and lays smoke. The convoy also provides repair assistance to nearby player ships.
+
+\begin{center}\small
+\begin{tabular}{|p{0.18\textwidth}|p{0.23\textwidth}|p{0.51\textwidth}|}\hline
+\textbf{Phase} & \textbf{Spawn / trigger} & \textbf{Tactical consequence}\\\hline
+Rendezvous & Three transports at random map positions under smoke & Split into small pairs only if the routes are separated. One ship in each zone starts that transport moving.\\\hline
+Enemy pressure & German forces enter from north and northeast sectors; exact approach can vary & Prioritize DDs and torpedo threats that can stop a transport. Keep a ship close enough to maintain the escort condition.\\\hline
+Minefields & Two minefields appear before the final route segment & Use depth charges; DDs and light cruisers are the most efficient. Clear the field before the transports arrive rather than chasing damage.\\\hline
+North Force DDs & After the transports reach the rendezvous; at least 3--4 DDs appear & The name “North Force” is not a guarantee of a northern spawn; the group can appear south.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Escort procedure}
+\begin{enumerate}
+\item At spawn, identify the nearest transport and the two farthest. Fast ships should claim the remote transports; slower BBs should escort the route with the heaviest enemy contact.
+\item Do not leave a transport zone just because the ship is hidden by smoke. Check the progress indicator: if it stops, send a player back into the zone.
+\item Use the transport repair aura as a moving sustain point. Damaged cruisers should cycle near it between salvos, but do not bunch up so tightly that one torpedo spread hits multiple ships.
+\item When the two minefields appear, assign depth-charge ships to clear them. The convoy route is the mission-critical lane; mines that remain behind the fleet are less urgent than mines directly blocking the next waypoint.
+\item The named North Force DD group can spawn in the south. Do not leave the rear unguarded after reaching the rendezvous.
+\item The primary objective needs at least one transport to complete the final node. Secondary tasks may require all three to arrive, at least two to survive, or one to make the route without stopping.
+\end{enumerate}
+
+\subsection{Three-transport route overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/barents_sea.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/barents_sea.png}{\includegraphics[width=.78\textwidth]{images/operations/barents_sea.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/barents\_sea.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.10,.78)--(.40,.56)--(.80,.50);
+\draw[green!60!black,very thick,-{Stealth}] (.12,.20)--(.42,.38)--(.80,.50);
+\draw[orange,very thick,-{Stealth}] (.88,.88)--(.65,.62)--(.80,.50);
+\draw[red,very thick] (.72,.38) ellipse (.10 and .06);
+\draw[red,very thick] (.82,.62) ellipse (.10 and .06);
+
+\node[fill=white,font=\scriptsize] at (.82,.47){Rendezvous};
+
+\node[fill=white,font=\scriptsize] at (.70,.30){Minefield};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (1,5)--(5,3)--(9,3); \draw[green!60!black,very thick,-{Stealth}] (1,1)--(5,2)--(9,3); \draw[orange,very thick,-{Stealth}] (9,5)--(7,4)--(9,3); 
+\node at (9,3.3){\scriptsize Meet};\end{tikzpicture}}
+\caption{Arctic Convoy route overlay. The transport starting points are randomized; the converging arrows illustrate the escort requirement, not fixed coordinates.}
+\end{figure}
+
+
+\subsection{Transcript-derived tactical observations}
+\textit{Creator-footage observations; conditional on the recorded route and game version.}\\
+\textbf{Sources:} \href{https://www.youtube.com/watch?v=H3CYv2y-jr4}{H3CYv2y-jr4}; \href{https://www.youtube.com/watch?v=JnJMCUUMDNU}{JnJMCUUMDNU}.
+
+The creator describes the majority of enemy ships as entering along the A-line and the 10-line, with a smaller group on the opposite side. One replay identifies roughly four or five destroyers and possibly one cruiser in that smaller group; the rest of the force is concentrated along the two principal edges. The recommended split is one ship, or at most two, to handle the isolated Liberty-ship-side task while the main group advances toward the larger enemy concentration.
+
+A key failure pattern is several cruisers staying on the wrong side of the map and arriving too late to influence the main fight. The team should not over-rotate to a distant side objective if that leaves the principal approach without DPM. At the same time, the Liberty ship/transport task cannot be ignored: assign a fast or suitably placed ship early.
+
+A later replay confirms that the broad pattern is similar but not identical: some enemy positions shift, and a bonus objective requires at least five teammates to enter the transport ship expert zones. This is a direct warning against treating the A-line/10-line pattern as a pixel-exact spawn table. Check the actual objective text and minimap.
+
+The transcript also warns battleships against pushing alone into the heavily contested northern sector. A battleship should advance with support and use its durability to tank, not become the first isolated target of several cruisers.
+\chapter{Tokyo Express}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Find and destroy the cargo-carrying enemy destroyers, then defeat the powerful capital ship.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Use the search/contact phase to identify the cargo destroyer route; do not commit the whole team to a guessed lane before contact is established.\\\hline
+First priority & Cargo-carrying enemy destroyers, followed by the capital ship once the immediate objective threat is controlled.\\\hline
+Execution & Search and establish contact $\rightarrow$ intercept cargo DDs $\rightarrow$ protect the objective from leaks $\rightarrow$ regroup for the capital-ship phase.\\\hline
+Avoid & Do not chase unrelated targets while a cargo destroyer can escape or complete its mission.\\\hline
+Roster status & No complete per-bracket spawn roster is established in the supplied transcript set.\\\hline
+Evidence / patch & Chapter walkthrough retained; supplied transcript set does not provide a complete spawn table. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Destroy all designated cargo-carrying destroyers.
+\item Complete the capital-ship kill.
+\item Complete any operation-specific randomized tasks shown in the current briefing.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item Night conditions reduce detectability and aircraft do not provide normal spotting support.
+\item Illumination flares and fires from destroyed ships reveal positions; firing and lighting discipline matter.
+\item Enemy cargo destroyers use concealment and route-based movement; the capital ship appears as the later decisive target.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Search and contact}
+Move as a coordinated scouting screen. Do not spread so far that one DD is isolated. Watch the flare and fire cues; they can reveal both enemy and friendly positions.
+
+\subsection{Destroyer interception}
+Gunboat DDs are especially valuable for winning the close-range DD engagement. Torpedo DDs should predict routes and launch across the enemy's escape lane rather than chasing directly.
+
+\subsection{Capital ship}
+Once cargo destroyers are eliminated, regroup for the capital ship. Use torpedoes and crossfire, but do not sacrifice multiple ships in an uncoordinated rush.
+
+\subsection{Night discipline}
+Avoid unnecessary firing that reveals the team's position. Smoke is a temporary tool, not a substitute for keeping the enemy spotted.
+
+\section{Operational sequence and variant notes: night search and capital-ship phase}
+Tokyo Express is not a normal spotting operation. All ships have reduced concealment and shorter gun-bloom duration; aircraft cannot reveal the cargo destroyers by themselves until a surface ship has approached within roughly 4 km. Sinking ships create illuminated oil-spill areas, so every kill changes the safe movement lanes.
+
+\begin{center}\small
+\begin{tabular}{|p{0.17\textwidth}|p{0.22\textwidth}|p{0.53\textwidth}|}\hline
+\textbf{Phase} & \textbf{Trigger / location} & \textbf{What to expect}\\\hline
+Opening search & Player group starts northeast; search marked islands/crosshair locations & Cargo DDs or coastal guns are hidden until a surface ship closes to the reveal radius. CVs cannot spot them from outside the local detection condition.\\\hline
+Search progression & Marked locations across the island chain & Enemy DDs carry cargo; some marked points may instead contain coastal guns. Flares and wreck illumination create visible danger circles.\\\hline
+Capital ship & Approximately 8 minutes after start & A battleship with improved reload appears. Enemy ships continue spawning and tier up as the operation progresses.\\\hline
+End condition & Cargo DDs and capital ship destroyed & The operation can complete immediately after the required targets are eliminated; do not continue farming if the objective is already done.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{Search discipline}
+\begin{enumerate}
+\item Move in a loose line through the marked island sectors. The lead surface ship should close to the reveal distance; the rest should remain far enough back to punish the exposed cargo DD.
+\item Avoid sailing through illuminated circles unless a target must be finished there. The light reveals your ship and makes the enemy's return fire easier.
+\item Do not let the whole team chase one cargo DD through a narrow channel. Keep one ship watching the next marked sector and one ship covering the team's retreat.
+\item Around the eight-minute mark, stop spreading out and prepare to focus the capital ship. Its improved reload makes broadside exposure costly.
+\item A secondary task may require a number of allied ships never to enter illuminated areas. Assign a battleship or carrier to remain outside the lit zones while fast ships collect the targets.
+\end{enumerate}
+
+\subsection{Night search overlay}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/the_solomons.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/the_solomons.png}{\includegraphics[width=.78\textwidth]{images/operations/the_solomons.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/the\_solomons.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.82,.84)--(.62,.68)--(.42,.50)--(.24,.30);
+\draw[orange,very thick,-{Stealth}] (.20,.22)--(.45,.38)--(.74,.55);
+\draw[red,very thick] (.40,.50) circle (.10);
+\draw[red,very thick] (.68,.66) circle (.09);
+
+\node[fill=white,font=\scriptsize] at (.82,.88){Start};
+
+\node[fill=white,font=\scriptsize] at (.23,.25){Search};
+
+\node[fill=white,font=\scriptsize] at (.72,.72){Capital ship};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (9,5)--(6,4)--(4,3)--(1,1); \draw[orange,very thick,-{Stealth}] (1,1)--(5,2.5)--(8,4); \draw[red] (4,3) circle (.5); \draw[red] (7,4.3) circle (.45); \end{tikzpicture}}
+\caption{Tokyo Express search route. Red circles represent illumination hazards; the final capital-ship phase requires the group to reconcentrate.}
+\end{figure}
+
+\chapter{Pacific Offensive}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} VI–XI
+
+\textbf{Primary objective:} Support San Diego by destroying coastal artillery and capturing key islands while keeping the cruiser alive.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & The first island/approach can vary. Read the live objective and protect San Diego/Eagle before choosing the follow-up island route.\\\hline
+First priority & Coastal artillery and enemy ships able to threaten the cruiser/landing force; then defenders blocking the next capture.\\\hline
+Execution & Advance with mutual support $\rightarrow$ suppress coastal artillery $\rightarrow$ capture the indicated island $\rightarrow$ reassess the next island/task $\rightarrow$ protect the cruiser through the final phase.\\\hline
+Avoid & Do not assume a fixed first-island order or leave San Diego/Eagle exposed while chasing damage.\\\hline
+Roster status & The first-island choice is variable; no complete per-bracket enemy roster is asserted.\\\hline
+Evidence / patch & Chapter includes randomized island-order and protection notes; transcript set has no full route/spawn walkthrough. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Destroy coastal fortifications.
+\item Capture the designated key areas/islands.
+\item Keep San Diego afloat.
+\item Complete any altered operation-specific tasks shown in the current briefing.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item San Diego advances toward strategic atolls; shore batteries and defending ships contest the approach.
+\item Capture points and coastal targets are distributed across the island chain; the route and task order are visible in the battle briefing.
+\item Enemy surface forces attempt to stop the capture and threaten the allied cruiser.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Opening advance}
+Move with San Diego rather than racing ahead alone. Identify the first coastal battery and approach from a line that allows guns to engage without exposing the ship to every defender.
+
+\subsection{Coastal artillery}
+Prioritize forts that can damage San Diego or prevent capture. Battleships and cruisers should clear the heavy installations; DDs can spot and contest objectives.
+
+\subsection{Island capture}
+Fast ships should secure key areas while the main force suppresses defenders. Do not leave San Diego unsupported to chase a distant target.
+
+\subsection{Final defence}
+Once the required islands and fortifications are handled, screen San Diego against remaining enemy ships and ensure the objective state completes.
+
+\section{Operational sequence and variant notes: randomized island order and San Diego protection}
+Pacific Offensive is a dynamic three-island operation. The first island is selected from four possibilities; after it is secured, the second and third islands are selected from their own pools. The island number printed on the map is therefore more useful than memorizing a single fixed route.
+
+\begin{center}\small
+\begin{tabular}{|p{0.17\textwidth}|p{0.25\textwidth}|p{0.49\textwidth}|}\hline
+\textbf{Stage} & \textbf{Objective} & \textbf{Enemy pool / tactical note}\\\hline
+First island & Suppress the coastal battery, wait for San Diego, capture Key Area & VI--VII pool includes Katori, Kuma, Wakatake, Isokaze, Iwaki Alpha, Yubari, Kawachi. VIII+ includes Furutaka, Minekaze, Mutsuki, Kongo, Shinonome, Shiratsuyu, Fubuki. IX+ includes Shiratsuyu, Yudachi, Akizuki, Kagero, Myoko, Mogami, Nagato.\\\hline
+Second island & Repeat suppress / wait / capture sequence & VI--VII includes Minekaze, Furutaka, Agano, Yahagi, Shinonome, Ishizuchi, Myogi, Kongo. VIII+ includes Fuso, Myoko, Aoba, Maya, Kagero, Mutsu, Yudachi, Nagato. IX+ includes Asashio, Yugumo, Hayate, Atago, Takahashi, Shimanto, Azuma, Yumihari, Adatara.\\\hline
+Third island & Suppress final fort, then capture Key Area or eliminate all enemy forces & VI--VII: large numbers from prior pools, Hatsuharu and Nagato. VIII+: prior pool plus Omono, Gokase, Hatsuharu, Akizuki, Asashio and Musashi. IX+: Shimakaze, Harugumo, Amagi, Yamato plus prior pool.\\\hline
+\end{tabular}
+\end{center}
+
+\subsection{San Diego / Eagle protection rules}
+\begin{itemize}
+\item San Diego is a primary-objective asset: if she is destroyed, the operation fails. Do not leave her without a screen while the team chases a distant target.
+\item The first two islands require the fort to be suppressed and then the Key Area captured after Eagle approaches. A fort kill alone does not advance the operation.
+\item Random tasks may require one allied ship within 6 km of Eagle until two islands are secured, Eagle to retain a minimum HP threshold, destroyers to stay beyond a stated distance, or a coastal battery to be destroyed before a timer expires.
+\item The fastest ship should handle “reach the island before Eagle” tasks, but must return before the final all-direction wave.
+\item At the final island, focus destroyers first if they threaten Eagle; otherwise clear the enemy force and capture the final Key Area.
+\end{itemize}
+
+\subsection{Four first-island choices and dynamic follow-up}
+\begin{figure}[htbp]\centering
+\IfFileExists{images/operations/the_atolls.png}{
+\begin{tikzpicture}
+
+\node[anchor=south west,inner sep=0] (map) at (0,0) {\IfFileExists{images/operations/the_atolls.png}{\includegraphics[width=.78\textwidth]{images/operations/the_atolls.png}}{\fbox{\parbox{.8\textwidth}{Missing optional image: \texttt{images/operations/the\_atolls.png}}}}};
+\begin{scope}[x={(map.south east)},y={(map.north west)}]
+\draw[blue,very thick,-{Stealth}] (.12,.18)--(.34,.38)--(.52,.56);
+\draw[red,very thick,-{Stealth}] (.15,.82)--(.34,.65);
+\draw[red,very thick,-{Stealth}] (.82,.82)--(.65,.65);
+\draw[red,very thick,-{Stealth}] (.84,.18)--(.65,.38);
+\draw[orange,very thick,-{Stealth}] (.52,.56)--(.80,.54);
+
+\node[fill=white,font=\scriptsize] at (.12,.12){Start / Eagle};
+
+\node[fill=white,font=\scriptsize] at (.52,.60){Island 1};
+
+\node[fill=white,font=\scriptsize] at (.83,.58){Island 2/3};
+\end{scope}
+\end{tikzpicture}
+}{
+\begin{tikzpicture}[scale=.8]\draw[thick] (0,0) rectangle (10,6); \draw[blue,very thick,-{Stealth}] (1,1)--(5,3); \draw[red,very thick,-{Stealth}] (1,5)--(4,4); \draw[red,very thick,-{Stealth}] (9,5)--(6,4); \draw[red,very thick,-{Stealth}] (9,1)--(6,2); \draw[orange,very thick,-{Stealth}] (5,3)--(9,3); 
+\node at (5,3.3){\scriptsize Island 1};\end{tikzpicture}}
+\caption{Pacific Offensive: one of four first islands is selected, then the later islands are chosen dynamically. Red arrows show the possible initial island sectors; the live target marker controls the route.}
+\end{figure}
+
+\chapter{Trial by Fire}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} II–VI
+
+\textbf{Primary objective:} Repel an enemy fleet preparing to attack a strategic area.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & No reliable per-wave branch table is available in the source set. Treat any higher-tier variant as a difficulty change, not proof of a different exact spawn sequence.\\\hline
+First priority & Enemy destroyers and torpedo threats approaching the strategic area.\\\hline
+Execution & Stay in mutual support $\rightarrow$ remove fast threats $\rightarrow$ hold the strategic area $\rightarrow$ preserve HP for the final attack.\\\hline
+Avoid & Do not split the small team or push alone into overlapping low-tier torpedo lanes.\\\hline
+Roster status & No reliable per-wave roster or exact spawn coordinates found in the source set.\\\hline
+Evidence / patch & Exact per-wave roster and coordinates not established by sources checked for this edition. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Protect the strategic area and allied forces.
+\item Complete any tier-variant tasks displayed in the briefing; low-tier Operations do not use the high-tier randomized secondary pool.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The operation has multiple difficulty variants based on ship tier and player battle count. Tier V–VI variants add mechanics and tougher enemy pressure.
+\item Tier II–IV uses five-player teams; Tier V–VI returns to seven-player teams with a broader tier spread.
+\item Players with more than 200 battles may face increased enemy numbers in the low-tier operation.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Initial defence}
+Identify the first enemy approach and concentrate the team's guns. Low-tier ships have limited range and consumable options, so positioning and target focus matter.
+
+\subsection{Strategic area}
+Keep at least one ship able to respond to the objective rather than chasing every enemy. Use islands to break line of sight and avoid being crossfired.
+
+\subsection{Higher-tier variant}
+At Tier V–VI, expect the additional mechanics and tougher version. Preserve HP for the later wave and prioritize the ships threatening the strategic area.
+
+\section{Operational sequence and variant notes: low-tier operation and evidence limits}
+The current community primer lists Trial by Fire as a Tier II--VI Operation with no randomized secondary objectives and a five-player low-tier team. It identifies Japanese and Italian opponents. Public sources located for this revision do not publish a reliable per-wave ship roster or exact spawn-coordinate table. The chapter's broad “initial defence / strategic area / higher-tier variant” sequence is retained as a tactical outline; no exact spawn coordinates are asserted.
+
+\subsection{Reliable execution}
+\begin{enumerate}
+\item Treat the opening as a low-tier gunnery and positioning exercise: stay in mutual support range and avoid crossing the enemy's torpedo lanes alone.
+\item Prioritize enemy destroyers before battleships. At low tiers, a single destroyer can decide the scenario through torpedo damage against allied objective ships.
+\item Use islands to break line of sight, but do not hide behind cover so far away that the team loses the ability to focus the same target.
+\item In the higher-tier variant, expect the same objective logic with stronger enemy ships; preserve HP for the final phase rather than trading it for early damage.
+\end{enumerate}
+
+
+
+
+\chapter{Swarm of Steel}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} III–VI
+
+\textbf{Primary objective:} Finish off a damaged enemy battleship while defeating the enemy forces protecting it.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & The operation's documented core is the damaged battleship and its escort, followed by a large enemy cruiser/DD rush. Clear the screen before committing to the finish.\\\hline
+First priority & Enemy destroyers/cruisers protecting the damaged battleship; then the battleship when the damage window is safe.\\\hline
+Execution & Approach together $\rightarrow$ weaken the escort $\rightarrow$ focus the damaged battleship $\rightarrow$ turn together to meet the follow-up swarm.\\\hline
+Avoid & Do not tunnel on the battleship while its escort can torpedo or overwhelm the team.\\\hline
+Roster status & The disabled-battleship/follow-up-swarm sequence is supported; exact wave counts and per-bracket roster are not established.\\\hline
+Evidence / patch & Core sequence supported by the community primer/gameplay description; exact wave counts and coordinates not established. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Destroy the designated damaged battleship.
+\item Defeat the escorting destroyers and other ships that prevent the task force from reaching the target.
+\item Check the live briefing for tier-specific additional tasks.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item The operation is built around a high-value battleship and its escort. The number and strength of enemies increase in the harder Tier V–VI variant.
+\item Tier III–IV uses five-player teams; Tier V–VI uses seven-player teams.
+\item Players with more than 200 battles fought may face increased enemy numbers in low-tier variants.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Approach}
+Do not rush directly at the battleship while its escort is intact. Remove destroyers and cruisers that can torpedo or focus the team.
+
+\subsection{Damage window}
+Once the screen is weakened, concentrate fire on the battleship. Torpedoes are effective if launched from a safe angle; gunboats should use fires and sustained HE.
+
+\subsection{Finish and survive}
+Do not tunnel on the target if the escorts still threaten the team. A living team that completes the objective is better than a spectacular but failed rush.
+
+\section{Operational sequence and variant notes: disabled battleship and follow-up swarm}
+The current community primer identifies Swarm of Steel as a Tier III--VI low-tier Operation, with German and Italian enemies and no randomized secondary objectives. A recent gameplay description characterizes its core sequence as destroying a disabled battleship followed by a large rush of enemy cruisers and destroyers. Public sources located for this revision do not expose a dependable exact spawn table or coordinate set.
+
+\subsection{Tactical walkthrough}
+\begin{enumerate}
+\item Approach the disabled battleship as a group. Do not let fast ships trigger the next wave while the slower half of the team is still far behind.
+\item Assign one ship to finish the objective battleship while the rest prepare guns for the follow-up. Reload timing matters: do not have every ship firing at the same low-HP target when the swarm appears.
+\item When the cruisers and destroyers arrive, prioritize the destroyers and torpedo-capable cruisers. Use focus fire rather than scattering damage across the wave.
+\item Keep a kiting lane open. Low-tier ships have limited heals and armour; a tight turn inside the enemy formation is usually fatal.
+\end{enumerate}
+
+
+
+
+\chapter{Beehive}
+\textbf{Battlefield:} Use the in-game Operation minimap; no unverified background reproduced.\quad \textbf{Tier bracket:} IV–VI
+
+\textbf{Primary objective:} Break through or suppress a concentrated enemy defence built around a dense group of hostile ships and objectives.
+
+\begin{center}\small
+\textbf{FIELD CARD}
+\begin{tabular}{|p{0.17\textwidth}|p{0.75\textwidth}|}\hline
+Decision point & Identify the actual objective structure/capture sector first. If a breakthrough lane opens, send one fast healthy ship to confirm it while the main group maintains the centre.\\\hline
+First priority & Nearest destroyers and fast cruisers, then designated objective defenders.\\\hline
+Execution & Keep the five-player group together $\rightarrow$ remove immediate threats $\rightarrow$ advance to the objective $\rightarrow$ confirm any breakthrough route $\rightarrow$ complete the objective with consumables reserved.\\\hline
+Avoid & Do not spread out to clear the whole map when the mission only requires the marked objective.\\\hline
+Roster status & Tier range and broad opponent information are available; no reliable per-wave roster or exact spawn coordinates found.\\\hline
+Evidence / patch & Low-tier primer supports tier range and opponent nations; reliable exact wave table and coordinates not available. Patch number not independently confirmed.\\\hline
+\end{tabular}\end{center}
+
+\section{Secondary objectives}
+\begin{itemize}
+\item Complete the scenario's main assault/defence objective as displayed in the briefing.
+\item Destroy or neutralize the designated enemy units and installations.
+\item Check the current tier variant for any additional task wording; do not assume high-tier randomized tasks apply.
+\end{itemize}
+\section{Spawn variations and enemy approach}
+\begin{itemize}
+\item Tier IV is the entry bracket; Tier V–VI variants increase the challenge and add mechanics.
+\item Tier II–IV style low-tier matchmaking uses five-player teams; the Tier V–VI version uses seven-player teams.
+\item The scenario name reflects concentrated enemy pressure; exact wave counts and trigger details should be checked against the live briefing and verified gameplay rather than inferred from the name.
+\end{itemize}
+\section{Battle phases and decision points}
+\subsection{Opening contact}
+Keep the group together and remove the nearest threat before advancing into the dense engagement area.
+
+\subsection{Breakthrough}
+Use smoke, islands and focus fire to prevent the team from being overwhelmed. DDs should avoid entering the centre before enemy torpedo threats are identified.
+
+\subsection{Objective completion}
+Prioritize the marked mission targets and maintain enough HP for the final phase. The operation is won by completing the objective, not by maximizing the kill count.
+
+\section{Operational sequence and variant notes: concentrated defence and objective discipline}
+The low-tier community primer uses the name “Bees to Honey” in one section while the official Update 15.8 naming is Beehive. This manual uses the in-client name, Beehive. The current primer lists it as Tier IV--VI, with Japanese and Italian opponents and no randomized secondaries. Public sources located for this revision do not provide a dependable ship-by-ship wave table or exact spawn coordinates.
+
+\subsection{Tactical walkthrough}
+\begin{enumerate}
+\item Keep the five-player group close enough to focus the same target. A low-tier team that spreads out is vulnerable to being defeated in detail.
+\item Identify the objective structure or capture sector before engaging the outer enemy ships. Do not clear the entire map if the mission only requires the designated objective.
+\item Use the first engagement to remove destroyers and fast cruisers. Then advance with the battleships while cruisers use islands to avoid concentrated fire.
+\item If the scenario opens a breakthrough lane, send the fastest healthy ship to confirm the route while the main group keeps the centre clear.
+\item Save smoke and repair consumables for the final objective phase. The low-tier roster has fewer tools for recovering from an early mistake.
+\end{enumerate}
+
+
+
+
+\chapter{Class doctrine across the Operations roster}
+\section{Torpedo boats: when to flank and when to escort}
+Torpedo destroyers are not simply damage dealers in PvE. Their strongest contribution is reaching a scripted spawn lane before the enemy can damage a transport, then threatening the heavy ship that would otherwise force the convoy to stop or lose HP. The best torpedo run is often one that removes a battleship from the mission, not one that produces the largest number of hits.
+
+\begin{itemize}
+\item Use the objective route as a torpedo prediction line. Bots tend to sail toward the convoy, base or exit rather than maneuver freely.
+\item Do not cross the convoy route to launch unless the enemy is already committed to its approach. Friendly transports can be damaged by stray torpedoes.
+\item Keep guns ready for enemy DDs. A torpedo boat that refuses to use its guns can lose a close-range fight and fail the objective.
+\item If assigned to a remote secondary, announce it and leave only after another ship can protect the main objective.
+\end{itemize}
+\section{Gunboat destroyers: the anti-DD and deadline specialists}
+Gunboats are often the most reliable destroyer specialization in Operations because they can remove scripted enemy destroyers quickly. Their value rises sharply when a secondary objective requires destroying a ship before it crosses a boundary or when a convoy is threatened by a torpedo attack.
+
+\begin{itemize}
+\item Pre-aim at the known spawn lane; the first salvo matters when the enemy DD is close to a trigger line.
+\item Use smoke only if the team retains spotting. If all allied ships smoke, the enemy may become untargetable while continuing to attack transports.
+\item Do not sit broadside in smoke when torpedo destroyers are present. Hydro, speed changes and short smoke deployments reduce the risk.
+\item When the operation has forts or installations, verify whether your gun calibre can damage them before spending time farming them.
+\end{itemize}
+\section{Hybrid and utility destroyers}
+Hybrids are flexible, but the operation's phase structure should decide the build and consumable plan. Smoke can save an allied cruiser or transport; hydro can protect a convoy in a narrow lane; speed boost can secure a distant key area. A hybrid that changes roles deliberately will outperform one that chases damage in every phase.
+
+\section{Cruisers}
+Cruisers are the workhorses of Operations: they remove destroyers, burn battleships, provide radar/hydro, and often have enough speed to answer remote tasks. Light cruisers should prioritize survival and continuous fire; heavy cruisers should look for bot broadsides and use AP to shorten engagements. Do not let an island position prevent you from supporting the objective route.
+
+\section{Battleships}
+Battleships should absorb predictable fire, punish heavy targets and prevent the team from collapsing under a large wave. They should not automatically lead every push: in escort scenarios, the convoy needs a screen and battleships should kill threats before they reach it. In defence scenarios, pre-positioning for the next wave is more valuable than sailing after a nearly dead ship.
+
+\section{Carriers}
+Carriers provide fast response across large scenario maps. Their greatest value is removing a time-sensitive target that surface ships cannot reach, scouting a remote spawn, or finishing an enemy ship that is about to cross a mission boundary. Preserve aircraft for late waves and avoid wasting squadrons against concentrated AA unless the target is essential.
+
+\section{Submarines}
+Submarines are permitted in Operations and receive mode-specific usability adjustments. Their best use is stealthy reconnaissance and torpedo pressure against isolated, predictable targets. They should not replace surface ships in a defence perimeter or leave a transport unprotected while pursuing a distant battleship. A submarine can be excellent at a remote task, but only if the surface team has enough guns to handle the main wave.
+
+\chapter{Randomized secondary objectives: practical response guide}
+For the high-tier pool (Aegis, Newport, Raptor Rescue, Ultimate Frontier, Hermes and Cherry Blossom), two additional tasks can be selected from a shared pool. The exact task text and location are shown in the battle briefing. The following are response principles, not guaranteed fixed coordinates.
+
+\begin{center}\small\begin{tabular}{|p{0.31\textwidth}|p{0.31\textwidth}|p{0.31\textwidth}|}\hline
+Task family & Best candidates & Practical response\\\hline
+Destroy ships and collect timed buffs & Fast cruiser, DD, carrier & Assign one ship to collect only if the route is safe; do not leave the objective undefended.\\\hline
+Surveillance stations & DD, fast cruiser, carrier & Destroy/suppress the station or enter its capture area promptly; use the minimap to avoid unnecessary detours.\\\hline
+Hyaena and minefields & DD, cruiser with hydro, submarine & Find the mine-laying cruiser first; then clear the minefields. Avoid sailing through the field simply to save time.\\\hline
+One ship stays beyond 5 km & Fast ship with long range, CV & Volunteer only if the route allows meaningful contribution while maintaining distance; communicate the condition to the team.\\\hline
+Reach a sector to cut off reinforcements & Fast DD/cruiser & Move early, but only after identifying whether the main force can survive without you.\\\hline
+Capture strategic Key Area & DD, submarine, fast cruiser & Clear or distract defenders first; do not enter a contested circle at low HP without support.\\\hline
+Destroy torpedo-boat port & DD, cruiser, carrier & Treat the port as a time-sensitive spawn source. Attack it before additional torpedo boats enter the objective lane.\\\hline
+Eliminate Ambusher & Gunboat DD, cruiser & Focus the named destroyer quickly; it may smoke or withdraw if left unpressured.\\\hline\end{tabular}\end{center}
+\chapter{Reading spawns and building a team plan}
+\section{Spawn logic is not always a fixed timer}
+Scenario spawns may be triggered by elapsed time, destruction of a previous wave, a player entering a sector, an escort reaching a waypoint, or a target being spotted. This is why a ship sitting on a spawn coordinate can change where the game places an enemy group. Treat a published spawn coordinate as a likely sector, not a guarantee that the enemy will appear there in every battle.
+
+\section{A practical opening call}
+\begin{itemize}
+\item Name the first job: “screen convoy”, “hold perimeter”, “clear north”, “intercept carrier”, or “capture key area”.
+\item Identify the fastest ship and the most durable ship. The fastest ship takes remote/time-limited tasks; the durable ship anchors the main engagement.
+\item Keep one source of spotting outside smoke.
+\item At each phase transition, check the task panel and minimap again.
+\end{itemize}
+\section{When to abandon a secondary objective}
+Secondary tasks improve rewards, but the primary objective is the victory condition. Abandon a secondary task if it requires a suicidal detour, if the objective ship is close to dying, or if the team is already short on ships in the main engagement. The exception is a task that is itself a hidden condition for the primary objective, such as a transport or repair base that must survive.
+
+\chapter{Source notes and further viewing}
+The current roster and mode rules were cross-checked against the World of Warships Wiki Operations overview, including the 15.1 randomized secondary-task system and the 15.2 return of Arctic Convoy, Tokyo Express and Pacific Offensive. Official update notes establish the permanent return of those three scenarios. Update 15.8 introduced the three low-tier Operations Trial by Fire, Swarm of Steel and Beehive.
+
+Forgotten Void Ops is directly relevant: the channel describes itself as dedicated to Operations and the current indexed uploads include Raptor Rescue, Hermes, Ultimate Frontier, Aegis, Newport, Narai and Tokyo Express gameplay, plus submarine-specific Operations content. These videos are useful for observing route execution and ship-specific choices. This edition does not claim to have extracted full transcripts from every video.
+
+The supplied transcript archive contains World of Warships PC material associated with the requested MSgtRazor collection. The source index links the individual video IDs used. Because the archive contains plain text without reliable timecodes, no timestamps are claimed; because the channel catalogue was not independently verified, attribution is limited to the supplied archive.
+
+\textbf{Unofficial status and rights.} World of Warships, ship names, maps, logos and other game materials are the property of Wargaming or their respective rights holders. This guide is an independent fan-made reference and is not sponsored, approved or endorsed by Wargaming. No Wargaming artwork or third-party source is relicensed by this document; consult the original source for its terms. The original editorial text is provided for personal, non-commercial reference.
+
+Useful source links: \url{https://www.youtube.com/@MSgtRazor}; \url{https://www.youtube.com/@FV_Ops}; \url{https://wiki.worldofwarships.com/Ship:Scenarios}; \url{https://worldofwarships.com/en/news/game-updates/update-152/}; \url{https://worldofwarships.com/en/news/game-updates/update-158/}.
+
+This is Edition 5.0. Exact low-tier spawn tables and operation-map screenshots should be added only after direct verification from the current client, creator footage or authoritative map assets. The guide marks uncertain information rather than converting inference into fact.
+
+
+\section*{Source, map and verification notes}
+No Random Battle map is presented as an Operation map. Any route diagram retained in an Operation chapter is explicitly a schematic of movement or decision logic, not a terrain-accurate overlay. Coordinate-level overlays require a verified Operation minimap as their base.
+
+The MSgtRazor playlist supplied as a creator source is: \url{https://www.youtube.com/playlist?list=PLCFcEwSFIkJA}. The playlist URL is well-formed, but the playlist catalogue was not independently retrievable during preparation, so its video list and timestamps could not be independently inspected. The individual video IDs cited in the tactical notes come from the supplied transcript archive; channel catalogue metadata was not independently verified.
+
+Additional sources consulted for this revision:
+\begin{itemize}
+\item Current Operations overview and tier brackets: \url{https://wiki.worldofwarships.com/Ship:Scenarios}
+\item Detailed scenario maps and image gallery: \url{https://wowsdb.com/en/database/maps}
+\item Newport current wave tables: \url{https://wiki.worldofwarships.com/Ship:Defense_of_Naval_Station_Newport}
+\item Aegis wave and task tables: \url{https://wiki.worldofwarships.com/Ship:Operation_Aegis}
+\item Killer Whale reinforcement table: \url{https://wiki.worldofwarships.com/Ship:Operation_Killer_Whale}
+\item Raptor Rescue route variants: \url{https://wiki.worldofwarships.com/Ship:Operation_Raptor_Rescue}
+\item Ultimate Frontier aircraft and defence waves: \url{https://wiki.worldofwarships.com/Ship:The_Ultimate_Frontier}
+\item Narai route walkthrough: \url{https://wiki.worldofwarships.com/Ship:Operation_Narai}
+\item Hermes storm and reinforcement variants: \url{https://wiki.worldofwarships.com/Ship:Operation_Hermes}
+\item Cherry Blossom night mechanics and waves: \url{https://wiki.worldofwarships.com/Ship:Operation_Cherry_Blossom}
+\item Arctic Convoy, Tokyo Express and Pacific Offensive return and current tactical changes: \url{https://worldofwarships.asia/en/news/general-news/arctic-convoy-tokyo-express-and-pacific-offensive-are-back-to-stay/}
+\item Community tactical primer and low-tier Operation tier brackets: \url{https://www.devstrike.net/topic/10196-operations-game-mode-guide-world-of-warships/}
+\item Community guide with detailed legacy walkthroughs and route observations (cross-checked against current Wiki where possible): \url{https://steamcommunity.com/sharedfiles/filedetails/?id=3392428008}
+\end{itemize}
+
+\textbf{Verification stamp.} Editorial source review: 26 November 2026. Client patch: not independently confirmed; therefore no roster table is labelled “verified on patch X”. Treat the live in-game briefing as authoritative if it differs.
+
+\textbf{Confidence policy.} Exact ship lists and coordinates are reproduced only where the cited pages provide them. For Trial by Fire, Swarm of Steel and Beehive, the sources located for this edition did not provide a reliable per-wave roster and exact coordinate set; those chapters therefore receive tactical walkthroughs and short tactical walkthroughs and explicit evidence-status notes rather than fabricated “exact” tables. Likewise, some older Operation enemy lineups are bracketed differently after recent updates; the live battle briefing remains authoritative.
+
+\chapter*{Quick-reference checklist}\begin{enumerate}\item Read all objectives and note any random task.\item Identify the time-critical target.\item Assign one fast ship to remote tasks and one durable ship to the main objective.\item Keep a spotter outside smoke.\item Re-check the mission panel at every phase change.\item Stop farming and return to the objective when the scenario demands it.\end{enumerate}
+\appendix
+\chapter{Creator transcript analysis: shared lessons and source index}
+\label{app:msgtrazor}
+\section{How to read this supplement}
+This appendix incorporates useful tactical observations from the user-supplied MSgtRazor transcript archive. Only World of Warships PC material is included. Non-WoWS videos, music, World of Tanks, World of Warships: Legends, and unrelated technical or personal commentary have been excluded. The archive contains plain transcript text without reliable timecodes; consequently, links identify the source video, but no timestamps are invented.
+
+The observations below are attributed to the creator's demonstrated routes or commentary. They are not automatically universal spawn rules: some are conditional on the exit point, the selected secondary objectives, the team's tier bracket, the current Operations rotation, or the update in which the replay was recorded. Treat a described route as a tested option, not a mandatory script. Confirm the live minimap and mission tasks before committing.
+
+Only verified Operation-specific map assets may be used as map backgrounds. Transcript descriptions without grid references are represented as conditional route logic, not as coordinate-accurate overlays.
+
+\section{Cross-operation lessons from the videos}
+\subsection{Play for team impact, not personal damage}
+A recurring point in the transcripts is that Operations are cooperative damage races with objective constraints. A destroyer should not spend the entire match chasing a battleship if it can remove an enemy destroyer, capture a surveillance station, spot a dangerous wave, or torpedo a target that is threatening the convoy. Conversely, teammates should avoid wasting salvos on a ship already certain to be destroyed by incoming torpedoes. When a destroyer's torpedoes are visibly committed to a target, shift guns to the next threat unless the target is still likely to survive.
+
+\subsection{Composition matters}
+Several videos criticize four-battleship teams. The criticism is not that battleships are intrinsically bad: a capable battleship can tank predictable bot focus and deal decisive damage. The problem is role compression. Too many battleships leave too few cruisers and destroyers to remove enemy DDs, contest remote objectives, spot, and respond quickly to changing spawns. A practical queue preference is two battleships, with three as a workable upper limit when the rest of the team supplies adequate cruiser/DD utility. This is a creator's composition preference, not a matchmaking rule.
+
+\subsection{Battleship job: tank first, damage second}
+The battleship commentary repeatedly frames the first job as absorbing and managing incoming damage so that cruisers and destroyers can work. That does not mean passive bow-tanking at long range. Move forward early enough to influence the scripted fight, angle against the dangerous guns, preserve a turn-out route, and use heals deliberately. A battleship that stays far behind forces cruisers to absorb damage they are not designed to tank. Do not push into a concentrated spawn alone: the Arctic Convoy commentary specifically warns against sending ordinary battleships into the heavily contested northern sector without support.
+
+\subsection{Cruiser and destroyer responsibilities}
+Cruisers should use their DPM to remove DDs and dangerous cruisers before farming low-threat battleships. Their consumables are team tools: radar and hydro should be used when they reveal or neutralize a real threat, not held until the operation is nearly over. Destroyers should exploit scripted bot movement, but remain aware that bot main-gun targeting and secondary/torpedo behavior can differ. A destroyer may be ignored by a bot's main guns while still being hit by secondaries or torpedoes; this is an observed AI behavior, not invulnerability.
+
+\subsection{Torpedo timing against scripted turns}
+The transcripts repeatedly show that bots alter speed and heading near islands, channel edges, and route waypoints. A conventional grey-line launch can therefore pass ahead of a target that slows or turns. Against a target known to maneuver at a repeatable landmark, aim slightly behind the projected grey line and reassess after each turn. Do not launch merely because the target is visible: check whether it will still be alive when the torpedoes arrive.
+
+\subsection{Build observations, not universal build prescriptions}
+The creator commonly favors long-range torpedoes on Shimakaze for Operations, while acknowledging that 8 km torpedoes can be useful on selected maps because of faster reload. Radio Location is described as useful for anticipating waves and locating targets; Dazzle, Adrenaline Rush, consumable skills, or Survivability Expert are presented as alternatives depending on the ship and map. These are ship- and player-specific preferences. Do not copy a build without checking the ship's role, tier, and the current commander skill system.
+
+
+\section{AI behavior and objective quirks worth remembering}
+\subsection{Priority targeting zones in Arctic Convoy}
+A short transcript reports a special AI targeting behavior in grid squares D9 and D10: a player ship in either square can be selected as the preferred target ahead of a nearby Liberty ship, provided the enemy has range and firing angle. Once the player leaves those squares, bots may switch to the transport. Treat this as a reported map-specific targeting rule from the video, not a universal AI rule across Operations.
+
+\subsection{Raptor Rescue main-gun targeting is not the whole threat model}
+The destroyer replay shows enemy main batteries sometimes preferring an allied cruiser while the player DD is nearby. However, secondaries and torpedoes can still target or damage the DD. Never interpret a bot's main-gun target selection as a safe zone.
+
+\subsection{Damage-over-time and fire management}
+The cruiser commentary notes that fire damage is often recoverable with a heal, but this depends on ship heal characteristics and the current threat. Do not use a heal simply because a fire starts if a larger burst is likely. Conversely, do not let a fire force an unnecessary broadside turn while enemy cruisers are loaded with AP.
+
+\section{Transcript video source index}
+The following links are the WoWS videos in the supplied transcript archive that were retained for this supplement. The link list is a source index, not a claim that every video contains operation-specific spawn data. Transcripts did not contain reliable timecodes.
+
+\begin{longtable}{p{0.28\textwidth}p{0.66\textwidth}}
+\toprule
+Video ID & Subject identified from transcript\\
+\midrule
+\href{https://www.youtube.com/watch?v=WnGhCi1woVU}{WnGhCi1woVU} & Newport: Shimakaze positioning, wave direction and bonus wave\\
+\href{https://www.youtube.com/watch?v=WV7y71Jubp4}{WV7y71Jubp4} & Newport: wave sequence and later-wave positioning\\
+\href{https://www.youtube.com/watch?v=m6GKfyDxPZg}{m6GKfyDxPZg} & Newport/Aegis gameplay and secondary-task decision-making\\
+\href{https://www.youtube.com/watch?v=V_1WkzGGTao}{V\_1WkzGGTao} & Newport gameplay and team performance\\
+\href{https://www.youtube.com/watch?v=haN5VQXP-18}{haN5VQXP-18} & Aegis: alternative cruiser route\\
+\href{https://www.youtube.com/watch?v=zYWIzXkqmDY}{zYWIzXkqmDY} & Aegis gameplay and updated mechanics\\
+\href{https://www.youtube.com/watch?v=d1YclwoB6Hk}{d1YclwoB6Hk} & Aegis plus new-operation rotation commentary\\
+\href{https://www.youtube.com/watch?v=j5HYv926K2c}{j5HYv926K2c} & Cruiser route and positioning commentary\\
+\href{https://www.youtube.com/watch?v=f6w5keCKcXs}{f6w5keCKcXs} & Raptor Rescue: Shimakaze route and variable convoy exit\\
+\href{https://www.youtube.com/watch?v=lGX15FD3IMQ}{lGX15FD3IMQ} & Raptor Rescue: destroyer AI behavior and torpedo timing\\
+\href{https://www.youtube.com/watch?v=tAMxaHzEB6w}{tAMxaHzEB6w} & Raptor Rescue and Shimakaze build trade-offs\\
+\href{https://www.youtube.com/watch?v=K5Xh3zDRqEI}{K5Xh3zDRqEI} & Shimakaze build and map-specific torpedo choices\\
+\href{https://www.youtube.com/watch?v=wywOisvueAI}{wywOisvueAI} & Ultimate Frontier: central cruiser positioning and wave lanes\\
+\href{https://www.youtube.com/watch?v=QNtmoap5ctw}{QNtmoap5ctw} & Ultimate Frontier: cruiser route and target sequence\\
+\href{https://www.youtube.com/watch?v=Nb3exlugyeA}{Nb3exlugyeA} & Ultimate Frontier: Shimakaze route and post-update variations\\
+\href{https://www.youtube.com/watch?v=MLZIXq5DKsI}{MLZIXq5DKsI} & Ultimate Frontier: alternate torpedo route\\
+\href{https://www.youtube.com/watch?v=XehZeVjl3Ic}{XehZeVjl3Ic} & Ultimate Frontier: battleship gameplay\\
+\href{https://www.youtube.com/watch?v=8YO7B2tPQNY}{8YO7B2tPQNY} & Ultimate Frontier: Salem replay and team composition\\
+\href{https://www.youtube.com/watch?v=kPn8YACS1is}{kPn8YACS1is} & Ultimate Frontier: Hindenburg replay\\
+\href{https://www.youtube.com/watch?v=ViXvbKHboXg}{ViXvbKHboXg} & Hermes: Shimakaze route based on exit direction\\
+\href{https://www.youtube.com/watch?v=1fbe14HupjQ}{1fbe14HupjQ} & Hermes: alternate exit and priority battleship target\\
+\href{https://www.youtube.com/watch?v=yZnKqSBzmiE}{yZnKqSBzmiE} & Hermes: Salem/Vermont route and wave sequence\\
+\href{https://www.youtube.com/watch?v=3FesLquqaR8}{3FesLquqaR8} & Hermes: Akizuki replay and side selection\\
+\href{https://www.youtube.com/watch?v=8eLKPBCeptc}{8eLKPBCeptc} & Cherry Blossom: Shimakaze route and cruiser priorities\\
+\href{https://www.youtube.com/watch?v=X_Ipi6G4L4o}{X\_Ipi6G4L4o} & Cherry Blossom: cruiser build and concealment discussion\\
+\href{https://www.youtube.com/watch?v=H3CYv2y-jr4}{H3CYv2y-jr4} & Arctic Convoy: spawn sectors and team split\\
+\href{https://www.youtube.com/watch?v=JnJMCUUMDNU}{JnJMCUUMDNU} & Arctic Convoy: spawn shifts and transport-zone task\\
+\href{https://www.youtube.com/watch?v=9hGrOtvctg8}{9hGrOtvctg8} & Arctic Convoy: D9/D10 AI target priority observation\\
+\href{https://www.youtube.com/watch?v=1bUVRPruWZE}{1bUVRPruWZE} & Ship/build discussion with Operations context\\
+\href{https://www.youtube.com/watch?v=6rb04mIMZio}{6rb04mIMZio} & Operations team composition and battleship-heavy lobbies\\
+\href{https://www.youtube.com/watch?v=7JMDyAXdvAk}{7JMDyAXdvAk} & Four-battleship team composition critique\\
+\href{https://www.youtube.com/watch?v=7kb9AkuIPl0}{7kb9AkuIPl0} & Cruiser positioning and wave progression\\
+\href{https://www.youtube.com/watch?v=bwC3ca-x5cg}{bwC3ca-x5cg} & Tier XI gameplay and Operations team-role commentary\\
+\href{https://www.youtube.com/watch?v=C99oGpe2CmI}{C99oGpe2CmI} & Destroyer hybrid build and torpedo choices\\
+\href{https://www.youtube.com/watch?v=cw0YC_CMEn8}{cw0YC\_CMEn8} & Battleship-heavy team composition and role discussion\\
+\href{https://www.youtube.com/watch?v=DUAZSAgetmM}{DUAZSAgetmM} & Super-ship performance and team contribution\\
+\href{https://www.youtube.com/watch?v=etZm101jur4}{etZm101jur4} & Carrier role, spotting and limitations in Operations\\
+\href{https://www.youtube.com/watch?v=GHAYAVW-xqo}{GHAYAVW-xqo} & Cruiser gameplay and operation selection\\
+\href{https://www.youtube.com/watch?v=I_eZgbM_kbc}{I\_eZgbM\_kbc} & Battleship-heavy queue and cruiser gameplay\\
+\href{https://www.youtube.com/watch?v=KqsJjS-BoQY}{KqsJjS-BoQY} & Large cruiser gameplay and Aegis/Hermes commentary\\
+\href{https://www.youtube.com/watch?v=LacKSccsbs4}{LacKSccsbs4} & Montana and destroyer team-play examples\\
+\href{https://www.youtube.com/watch?v=Mg_qC8ETa2A}{Mg\_qC8ETa2A} & Cruiser gameplay and Operations rotation\\
+\href{https://www.youtube.com/watch?v=OLqi0KXrDpM}{OLqi0KXrDpM} & Battleship positioning and team support\\
+\href{https://www.youtube.com/watch?v=pOhKKw51L-U}{pOhKKw51L-U} & Aegis/Cherry Blossom cruiser play and consumable timing\\
+\href{https://www.youtube.com/watch?v=QqvY_e5mbOM}{QqvY\_e5mbOM} & Hindenburg build and Operations gameplay\\
+\href{https://www.youtube.com/watch?v=RwHyTJggw-M}{RwHyTJggw-M} & Yamato positioning and target selection\\
+\href{https://www.youtube.com/watch?v=S_ocLpLs058}{S\_ocLpLs058} & Battleship play, carrier route and target priority\\
+\href{https://www.youtube.com/watch?v=U8kJOY4FzzU}{U8kJOY4FzzU} & Mecklenburg build and Operations gameplay\\
+\href{https://www.youtube.com/watch?v=U9t2_ixS2Qo}{U9t2\_ixS2Qo} & Hindenburg build for Operations\\
+\href{https://www.youtube.com/watch?v=uYwVo8jbnW8}{uYwVo8jbnW8} & Carrier role and limitations in Operations\\
+\href{https://www.youtube.com/watch?v=v-KuU7XjraI}{v-KuU7XjraI} & Aegis and cruiser positioning/build comparison\\
+\href{https://www.youtube.com/watch?v=vAiWNq3yA-4}{vAiWNq3yA-4} & Bungo battleship build and Operations gameplay\\
+\href{https://www.youtube.com/watch?v=ZBXE4_kLqSc}{ZBXE4\_kLqSc} & Shimakaze hybrid build and Ultimate Frontier\\
+\href{https://www.youtube.com/watch?v=zvLDMcZuWqg}{zvLDMcZuWqg} & Yamato: battleship tanking and team role\\
+\href{https://www.youtube.com/watch?v=zwrV_5jpMKc}{zwrV\_5jpMKc} & Harugumo: replay analysis and positioning\\
+\href{https://www.youtube.com/watch?v=_X-nu3S4008}{\_X-nu3S4008} & Battleship gameplay and build comparison\\
+\bottomrule
+\end{longtable}
+
+\section{Source limitations and verification notes}
+The transcripts are automated text and contain recognition errors in ship names, map callouts, and game terminology. Video descriptions and on-screen minimaps may contain details absent from the transcript. This appendix intentionally does not manufacture exact coordinates, exact spawn counts, or timestamps where the transcript does not establish them. The strongest operational claims are the repeated directional spawn relationships for Newport and Hermes, the broad spawn lanes and team split for Arctic Convoy, the variable convoy/exit logic and AI observations for Raptor Rescue, and the central crossfire recommendation for Ultimate Frontier.
+
+For future map overlays, use the original Operations minimap or a verified scenario map image as the base. Mark transcript-supported sectors with a distinct "observed route" style and mark unverified or randomized positions as conditional. Do not use an unrelated Random Battle map asset as a substitute for an Operations map.
+
+
+
+\backmatter
+\chapter*{Edition 5.0 changelog}
+\addcontentsline{toc}{chapter}{Edition 5.0 changelog}
+\begin{itemize}
+\item Removed the seven repeated class playbooks from every Operation; consolidated class doctrine into one shared chapter.
+\item Removed repeated generic map-geometry and common-mistake sections; added an individual field card to all 14 Operations.
+\item Integrated transcript-derived observations into the relevant Operation chapters and retained a separate video-ID source index.
+\item Reconciled Newport's station-adjacency and directional-progression descriptions, and explicitly flagged the Romeo-pursuer tier-bracket discrepancy.
+\item Removed the misleading Mountain Range/Aegis map reference and generic low-tier map placeholders.
+\item Replaced the full-page schematic atlas with compact in-chapter decision logic; no unverified map image is presented as an Operation minimap.
+\item Added an unofficial-status and rights notice, plus an explicit review date and unconfirmed client-patch status.
+\end{itemize}
+\end{document}
